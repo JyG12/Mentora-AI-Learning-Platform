@@ -1,0 +1,68 @@
+/* ============ MODULE LOOK PICKER ============ */
+.ntu-app .look-pick {
+  display: grid;
+}
+.ntu-app .look-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 14px;
+}
+.ntu-app .look-tile {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background 0.15s;
+}
+.ntu-app .look-preview strong {
+  font-size: var(--fs-body);
+}
+.ntu-app .look-icons {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+.ntu-app .look-icon {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--mut);
+  transition: 0.12s;
+}
+.ntu-app .look-icon:hover {
+  color: var(--ink);
+  border-color: var(--faint);
+}
+.ntu-app .look-icon.on {
+  color: var(--ink);
+  border-color: var(--black);
+  box-shadow: inset 0 0 0 1px var(--black);
+}
+.ntu-app .look-icon input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ntu-app .look-icon:has(input:focus-visible) {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .ntu-app .look-icons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ntu-app .add-look {
+  margin-top: 16px;
+}

@@ -1,0 +1,739 @@
+:root {
+  --bg: #f3f2ec;
+  --line: #e6e4d9;
+  --line-d: #d2d0c4;
+  --ink: #181818;
+  --mut: #6e6d66;
+  --faint: #a3a29a;
+  --lime: #ccf24f;
+  --ntu-blue: #0b2478;
+  --ntu-red: #e0212e;
+  --black: #161616;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-head: 'Fraunces', Georgia, serif;
+  --ease-power3: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.login-root,
+.login-root * {
+  box-sizing: border-box;
+}
+.login-root {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  font-size: var(--fs-body);
+  -webkit-font-smoothing: antialiased;
+}
+.login-root button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+.login-root input,
+.login-root select,
+.login-root textarea {
+  font-family: inherit;
+  color: inherit;
+}
+#login-screen h1,
+#login-screen h2,
+#login-screen h3 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ============ LOGIN SCREEN LAYOUT ============ */
+/* The mascot's panel on the left, a little wider than the form's half. The
+   form sits straight on the page, no card around it: one column of labelled
+   fields, read top to bottom. Below 960px the panel becomes a strip. */
+#login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: auto;
+  background: var(--bg);
+}
+.landing-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px 28px;
+}
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  margin: auto 0;
+  text-align: left;
+}
+.landing-foot {
+  margin-top: 32px;
+  font-size: var(--fs-small);
+  color: var(--faint);
+  text-align: center;
+}
+
+/* NTU Lockup (the signed-in fallback only) */
+.ntu-lockup {
+  margin: 0 auto 22px;
+  max-width: 220px;
+}
+.ntu-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ============ LANDING HERO ============ */
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 14px 0 14px 14px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(204, 242, 79, 0.2), rgba(204, 242, 79, 0) 46%),
+    radial-gradient(circle at 85% 8%, rgba(205, 189, 245, 0.16), rgba(205, 189, 245, 0) 40%),
+    radial-gradient(circle at 10% 95%, rgba(170, 221, 230, 0.14), rgba(170, 221, 230, 0) 40%),
+    var(--black);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 44px 40px;
+  min-height: calc(100vh - 28px);
+}
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+}
+.hero-brand-sub {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+}
+.hero-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+/* The mascot in the middle, previews pinned around it. */
+.hero-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px 0;
+}
+.hero-orbit,
+.hero-center {
+  grid-area: 1 / 1;
+}
+.hero-orbit {
+  position: relative;
+  width: min(100%, 580px);
+  height: 470px;
+}
+.hero-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  z-index: 1;
+}
+.float-card {
+  position: absolute;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: var(--fs-small);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.55);
+  animation: cardFloat 7s ease-in-out infinite;
+}
+.float-card b {
+  font-weight: 700;
+}
+.float-card small {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--mut);
+}
+.fc-plan {
+  top: 0;
+  left: 0;
+  width: 180px;
+  transform: rotate(-4deg);
+}
+.fc-plan b {
+  display: block;
+  font-size: var(--fs-body);
+  margin: 6px 0 2px;
+}
+.fc-tag {
+  display: inline-block;
+  background: var(--yellow);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+.fc-mastery {
+  top: 150px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: rotate(3deg);
+  animation-delay: -2s;
+}
+.fc-mastery b {
+  font-size: var(--fs-h2);
+  line-height: 1;
+}
+.fc-streak {
+  bottom: 70px;
+  left: 10px;
+  background: var(--lime);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: var(--fs-body);
+  transform: rotate(3deg);
+  animation-delay: -4s;
+}
+.fc-teach {
+  bottom: 0;
+  right: 10px;
+  width: 210px;
+  background: var(--teal);
+  line-height: 1.4;
+  font-weight: 500;
+  transform: rotate(-3deg);
+  animation-delay: -5.5s;
+}
+.fc-teach small {
+  color: rgba(22, 22, 22, 0.6);
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--fs-micro);
+}
+@keyframes cardFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+.hero-bubble {
+  position: relative;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 11px 18px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  max-width: 230px;
+  text-align: center;
+  animation: bubbleIn 0.4s var(--ease-power3);
+}
+.hero-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 3px;
+  transform: translateX(-50%) rotate(45deg);
+}
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-mascot {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  display: grid;
+  place-items: center;
+}
+/* Mentora's lion on lime: the app's logo. */
+.hero-face {
+  position: relative;
+  z-index: 1;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  background: var(--lime);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 80px rgba(204, 242, 79, 0.35);
+}
+.hero-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(204, 242, 79, 0.45);
+  animation: heroRing 3.6s ease-out infinite;
+}
+.hero-ring.r2 {
+  animation-delay: 1.8s;
+}
+@keyframes heroRing {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.hero-copy h2 {
+  font-size: var(--fs-display);
+  line-height: 1.08;
+  max-width: 460px;
+  margin: 0 0 12px;
+}
+.hero-copy h2 em {
+  font-style: italic;
+  color: var(--lime);
+}
+.hero-copy p {
+  margin: 0;
+  max-width: 440px;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* Short screens: the whole stage scales down rather than losing previews. */
+@media (max-height: 820px) and (min-width: 961px) {
+  .hero-stage {
+    zoom: 0.8;
+  }
+}
+@media (max-height: 680px) and (min-width: 961px) {
+  .hero-stage {
+    zoom: 0.66;
+  }
+}
+
+@media (max-width: 960px) {
+  #login-screen {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .landing-hero {
+    margin: 12px 12px 0;
+    min-height: 0;
+    padding: 20px 20px 22px;
+  }
+  .hero-stage {
+    display: block;
+    padding: 16px 0 0;
+  }
+  .hero-orbit {
+    display: none;
+  }
+  .hero-center {
+    flex-direction: row;
+    gap: 16px;
+  }
+  .hero-center .hero-bubble {
+    order: 2;
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: var(--fs-body);
+    text-align: left;
+  }
+  .hero-bubble::after {
+    left: -5px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .hero-mascot,
+  .hero-face {
+    flex: none;
+    width: 88px;
+    height: 88px;
+  }
+  .hero-face .lion {
+    width: 76px;
+    height: 76px;
+  }
+  .hero-copy {
+    margin-top: 16px;
+  }
+  .hero-copy h2 {
+    font-size: var(--fs-h1);
+    margin: 0;
+  }
+  .hero-copy p {
+    display: none;
+  }
+  .landing-form {
+    padding: 28px 16px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring,
+  .hero-bubble,
+  .float-card,
+  .login-root .lion,
+  .login-root .lion * {
+    animation: none !important;
+  }
+}
+
+/* ============ FORM ============ */
+#login-screen .login-card h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+#login-screen .login-card .sub {
+  color: var(--mut);
+  font-size: var(--fs-h3);
+  line-height: 1.5;
+  margin: 0 0 28px;
+}
+
+/* Every field has its label above it; placeholders only show an example. */
+#login-screen label.lbl {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+  text-align: left;
+}
+#login-screen .lbl-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+#login-screen .login-input,
+#login-screen .field {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line-d);
+  border-radius: 12px;
+  margin: 0 0 18px;
+  font-size: var(--fs-h3);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+#login-screen .login-input::placeholder {
+  color: var(--faint);
+}
+/* The time box: the browser gives its inner date-time field its own
+   padding and line height, which sat it low in the 46px box. */
+#login-screen input[type='time'].login-input {
+  display: flex;
+  align-items: center;
+  line-height: normal;
+}
+#login-screen .login-input::-webkit-datetime-edit,
+#login-screen .login-input::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+  line-height: 1;
+}
+#login-screen .login-input::-webkit-date-and-time-value {
+  text-align: left;
+}
+#login-screen .login-input:focus,
+#login-screen .field:focus {
+  border-color: var(--black);
+  box-shadow: 0 0 0 3px rgba(204, 242, 79, 0.55);
+}
+#login-screen .hint {
+  margin: -12px 0 18px;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--mut);
+}
+#login-screen .pass-wrap {
+  position: relative;
+}
+#login-screen .pass-wrap .login-input {
+  padding-right: 64px;
+}
+#login-screen .pass-toggle {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  height: 46px;
+  padding: 0 12px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--mut);
+}
+#login-screen .pass-toggle:hover {
+  color: var(--ink);
+}
+#login-screen .two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#login-screen .login-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  background: var(--black);
+  color: #fff;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  transition: background 0.2s;
+}
+#login-screen .login-btn:hover:not(:disabled) {
+  background: #333;
+}
+#login-screen .login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Text buttons: "Forgot password?", "Create an account". */
+#login-screen .text-btn {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--mut);
+  padding: 0;
+}
+#login-screen .text-btn:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#login-screen .text-btn.strong {
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#login-screen .switch {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-body);
+  color: var(--mut);
+  text-align: center;
+}
+
+/* ============ REGISTER STEPS ============ */
+/* A three-part bar with each step's name under it. */
+#login-screen .indicators {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 24px;
+}
+#login-screen .s-ind {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  text-align: left;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--faint);
+}
+#login-screen .s-ind i {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+  position: relative;
+}
+#login-screen .s-ind i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.45s var(--ease-power3);
+}
+#login-screen .s-ind.active,
+#login-screen .s-ind.complete {
+  color: var(--ink);
+}
+#login-screen .s-ind.active i::after,
+#login-screen .s-ind.complete i::after {
+  transform: scaleX(1);
+}
+#login-screen .s-ind.active i::after {
+  background: var(--black);
+}
+#login-screen .s-ind.complete i::after {
+  background: var(--mut);
+}
+#login-screen .step-viewport {
+  position: relative;
+  overflow: hidden;
+  transition: height 0.45s var(--ease-power3);
+}
+#login-screen .step-panel {
+  padding: 2px 2px 0;
+}
+#login-screen .step-panel[hidden] {
+  display: none !important;
+}
+#login-screen .step-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 6px;
+}
+#login-screen .step-back {
+  color: var(--mut);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  transition: 0.2s;
+}
+#login-screen .step-back:hover {
+  color: var(--ink);
+}
+#login-screen .step-back.hide {
+  visibility: hidden;
+}
+#login-screen .step-next {
+  height: 46px;
+  border-radius: 12px;
+  background: var(--black);
+  color: #fff;
+  padding: 0 28px;
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  transition: background 0.2s;
+}
+#login-screen .step-next:hover:not(:disabled) {
+  background: #333;
+}
+#login-screen .step-next:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+#login-screen .review-box {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+#login-screen .review-box .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs-body);
+  padding: 5px 0;
+}
+#login-screen .review-box dt {
+  color: var(--mut);
+}
+#login-screen .review-box dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ============ SIGNED-IN VIEW ============ */
+#app-view {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#app-view .ntu-lockup {
+  max-width: 260px;
+}
+#app-view .who {
+  color: var(--mut);
+  font-size: var(--fs-body);
+  margin-bottom: 18px;
+}
+#app-view .who b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.login-root .logout-btn {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  background: #fff;
+  transition: background 0.2s, border-color 0.2s;
+}
+.login-root .logout-btn:hover:not(:disabled) {
+  background: #f6f5ef;
+  border-color: var(--faint);
+}
+.login-root .logout-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--black);
+  color: #fff;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+  z-index: 1300;
+}
+.toast.show {
+  opacity: 1;
+}
+.toast.error {
+  background: var(--ntu-red);
+}
+.toast.success {
+  background: var(--ntu-blue);
+}

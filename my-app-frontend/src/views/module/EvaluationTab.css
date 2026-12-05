@@ -1,0 +1,299 @@
+/* ============ EMPTY STATE ============ */
+.ntu-app .eval-empty {
+  text-align: center;
+  padding: 38px;
+}
+.ntu-app .eval-empty h3 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.ntu-app .eval-empty p {
+  max-width: 440px;
+  margin: 0 auto 18px;
+}
+
+/* ============ MODE PICKER ============ */
+/* Which weeks the activities below draw from. */
+.ntu-app .quiz-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+}
+.ntu-app .quiz-main-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ntu-app .quiz-main-head h3 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+/* What the picked weeks feed, as a strip right above the three activities:
+   which weeks, and (with the picker hidden) the way back to it. */
+.ntu-app .quiz-main-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid #b5d93f;
+  border-left: 5px solid var(--lime);
+  border-radius: 12px;
+  background: #f3fbd9;
+  font-size: var(--fs-body);
+}
+.ntu-app .quiz-main-sum p {
+  margin: 2px 0 0;
+}
+.ntu-app .quiz-main-sum .sum-eyebrow {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.ntu-app .quiz-main-sum.none {
+  border-color: #ecd28a;
+  border-left-color: var(--yellow);
+  background: #fff8e6;
+}
+
+/* One card per activity. The quiz is outlined: it is the one that counts. */
+.ntu-app .eval-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.ntu-app .eval-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 24px;
+  text-align: center;
+}
+.ntu-app .eval-card.primary {
+  border: 2px solid var(--ink);
+}
+.ntu-app .eval-card.off {
+  opacity: 0.6;
+}
+.ntu-app .eval-card .ic {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+.ntu-app .eval-card h3 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.ntu-app .eval-card p {
+  font-size: var(--fs-small);
+  color: var(--mut);
+}
+.ntu-app .eval-card .counts {
+  background: #ccf24f;
+  border-color: #b5d93f;
+}
+.ntu-app .eval-card .pill {
+  margin-top: auto;
+}
+
+/* ============ QUESTION CARDS ============ */
+.ntu-app .qcard,
+.ntu-app .sa-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 26px;
+}
+.ntu-app .eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.ntu-app .qcard .prompt,
+.ntu-app .sa-card .prompt {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  margin: 10px 0 16px;
+}
+.ntu-app .sa-card .prompt {
+  margin-bottom: 14px;
+}
+.ntu-app .qopt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: var(--fs-body);
+  margin-bottom: 9px;
+  transition: 0.12s;
+}
+.ntu-app .qopt:hover {
+  border-color: var(--faint);
+}
+.ntu-app .qopt.correct {
+  border-color: #16a34a;
+  background: #e9f9ef;
+  color: #16a34a;
+  font-weight: 500;
+}
+.ntu-app .qopt.wrong {
+  border-color: var(--red);
+  background: var(--red-l);
+  color: var(--red);
+}
+
+/* ============ FLASHCARDS ============ */
+.ntu-app .fc {
+  max-width: 640px;
+  margin: 20px auto;
+  perspective: 1200px;
+}
+.ntu-app .fc-inner {
+  position: relative;
+  min-height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.45s;
+  cursor: pointer;
+}
+.ntu-app .fc-inner.flipped {
+  transform: rotateY(180deg);
+}
+.ntu-app .fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--r);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.ntu-app .fc-face.a {
+  background: var(--black);
+  color: #fff;
+  border: none;
+  transform: rotateY(180deg);
+}
+.ntu-app .fc-face .tag2 {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+.ntu-app .fc-face p {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+/* ============ LAYOUT HELPERS ============ */
+.ntu-app .btn-row.center {
+  justify-content: center;
+}
+.ntu-app .btn-row.right {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.ntu-app .btn-row.back-row {
+  margin-top: 22px;
+}
+.ntu-app .center {
+  text-align: center;
+}
+.ntu-app .hint {
+  margin-top: 12px;
+}
+.ntu-app .pill.white.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+.ntu-app .pill.black.good {
+  background: #16a34a;
+}
+.ntu-app .pill.black.good:hover {
+  background: #15803d;
+}
+
+.ntu-app .fc-face .fc-applied {
+  display: block;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.15);
+  font-size: 0.92em;
+}
+
+.ntu-app .exam-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  border-color: #f0dca0;
+  background: #fdf7e3;
+}
+
+/* Typeset maths inside quiz text: keep KaTeX on the text's baseline and let
+   long expressions wrap or scroll rather than overflow the card. */
+.ntu-app .katex {
+  font-size: 1.05em;
+}
+.ntu-app .katex-display {
+  margin: 8px 0;
+  padding: 4px 0;
+  overflow-x: auto;
+}
+.ntu-app .qopt .katex,
+.ntu-app .fc-face .katex {
+  white-space: normal;
+}
+
+/* ============ QUIZ SUMMARY ============ */
+.ntu-app .quiz-summary .score {
+  font-family: var(--font-head);
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  margin: 4px 0 14px;
+}
+.ntu-app .quiz-summary .score .mut {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+.ntu-app .quiz-summary .missed {
+  margin: 8px 0 18px 18px;
+  display: grid;
+  gap: 10px;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+

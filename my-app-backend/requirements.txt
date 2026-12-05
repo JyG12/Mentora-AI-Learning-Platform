@@ -1,0 +1,21 @@
+flask
+flask-cors
+requests
+python-dotenv
+supabase
+gunicorn
+pydantic
+pyjwt[crypto]
+google-genai>=1.0,<3
+cryptography
+
+# Cutting a long PDF into runs of pages so Gemini can read them side by side
+# (pdf_split.py). Pure Python.
+pypdf
+
+# Reading Word, PowerPoint and Excel uploads without the docling extras
+# (office_extract.py). ~46MB against docling's several GB of PyTorch, so
+# office uploads work on Render's free plan too.
+python-docx
+python-pptx
+openpyxl

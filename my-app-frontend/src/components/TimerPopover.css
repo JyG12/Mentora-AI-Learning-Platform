@@ -1,0 +1,78 @@
+.ntu-app .timer-wrap {
+  position: relative;
+}
+.ntu-app .timer-pop {
+  width: 220px;
+}
+.ntu-app .timer-pop-label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--mut);
+  margin-bottom: 10px;
+}
+.ntu-app .timer-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ntu-app .timer-step button {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  transition: 0.15s;
+}
+.ntu-app .timer-step button:hover:not(:disabled) {
+  background: var(--yellow);
+  border-color: transparent;
+}
+.ntu-app .timer-step button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.ntu-app .timer-len {
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+}
+.ntu-app .timer-hint {
+  margin: 8px 0 0;
+  font-size: var(--fs-caption);
+  color: var(--mut);
+  text-align: center;
+}
+.ntu-app .timer-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ntu-app .timer-actions .pill {
+  flex: 1;
+  justify-content: center;
+}
+.ntu-app .timer-pop .timer-module {
+  margin: 12px 0 0;
+  width: 100%;
+  padding: 7px 10px;
+  font-size: var(--fs-small);
+}
+.ntu-app .timer-today {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  font-size: var(--fs-caption);
+  color: var(--mut);
+  text-align: left;
+  cursor: pointer;
+}
+.ntu-app .timer-today:hover {
+  color: var(--ink, #181818);
+}

@@ -1,0 +1,127 @@
+.lion {
+  display: block;
+  overflow: visible;
+}
+/* Only the parts that move: the mane's tufts are placed with their own
+   rotate() and must keep the default origin. */
+.lion .lion-body,
+.lion .lion-eyes,
+.lion .lion-brows,
+.lion .lion-mouth,
+.lion .lion-dots circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Breathing: a slow rise and fall, always. */
+.lion .lion-body {
+  animation: lionBreathe 4.5s ease-in-out infinite;
+}
+/* Blinking: shut for a moment every few seconds. */
+.lion .lion-eyes {
+  animation: lionBlink 5s infinite;
+}
+
+/* The mouth is closed (a smile) unless it is talking. */
+.lion .lion-mouth {
+  transform: scaleY(0);
+}
+.lion.talking .lion-smile {
+  opacity: 0;
+}
+.lion.talking .lion-mouth {
+  animation: lionTalk 0.32s ease-in-out infinite alternate;
+}
+.lion.talking .lion-body {
+  animation: lionNod 0.9s ease-in-out infinite;
+}
+
+/* Thinking: eyes and brows up, and dots float above its head. */
+.lion .lion-dots {
+  opacity: 0;
+}
+.lion.thinking .lion-eyes {
+  transform: translateY(-3px);
+  animation: none;
+}
+.lion.thinking .lion-brows {
+  transform: translateY(-3px);
+}
+.lion.thinking .lion-dots {
+  opacity: 1;
+}
+.lion.thinking .lion-dots circle {
+  animation: lionDot 1.2s ease-in-out infinite;
+}
+.lion.thinking .lion-dots circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.lion.thinking .lion-dots circle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* A small avatar beside each message stays put. */
+.lion.still,
+.lion.still * {
+  animation: none !important;
+}
+
+@keyframes lionBreathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.012);
+  }
+}
+@keyframes lionBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes lionTalk {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes lionNod {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes lionDot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lion,
+  .lion * {
+    animation: none !important;
+  }
+  /* Still show that it is talking, without the motion. */
+  .lion.talking .lion-mouth {
+    transform: scaleY(0.7);
+  }
+}

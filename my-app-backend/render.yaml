@@ -1,0 +1,57 @@
+# Render blueprint for the backend.
+#
+# Values marked `sync: false` are never committed: set them in the Render
+# dashboard (Environment -> Environment Variables) after the service exists.
+# If this service was created from the dashboard rather than a blueprint, this
+# file is inert and the dashboard stays the source of truth -- it is here so
+# the required variables are written down in one place.
+services:
+  - type: web
+    name: my-app-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # --timeout: gunicorn kills a worker after 30s by default, and reading a
+    #   course PDF with Gemini routinely takes longer than that, so uploads
+    #   died on Render while working locally under the Flask dev server. 600s
+    #   matches routes/upload.py's EXTRACT_TIMEOUT_SECONDS and the 10 minutes
+    #   the frontend proxy and the browser client already allow.
+    # --threads: with a single sync worker, one upload blocks everything else
+    #   for its whole duration, including the health check below, which Render
+    #   would eventually read as a dead service and restart mid-upload.
+    #   Threads let the health check and other requests through; the work
+    #   itself is waiting on network and Supabase, not on the CPU.
+    # One worker, not more: the free plan has 512MB and each worker is a full
+    #   copy of the app.
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 600 --graceful-timeout 30 --access-logfile -
+    healthCheckPath: /api/health
+    envVars:
+      - key: AI_SERVICE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: AUTH0_DOMAIN
+        sync: false
+      - key: AUTH0_CLIENT_ID
+        sync: false
+      - key: AUTH0_CLIENT_SECRET
+        sync: false
+      - key: AUTH0_CONNECTION
+        sync: false
+      # Google Calendar. GOOGLE_REDIRECT_URI must be registered in the Google
+      # Cloud Console exactly as it appears here, pointing at this service:
+      #   https://<this-service>.onrender.com/api/integrations/google/callback
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: GOOGLE_TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: ALLOWED_RETURN_ORIGINS
+        sync: false

@@ -1,0 +1,71 @@
+.ntu-app .orb,
+.login-root .orb {
+  position: relative;
+  width: var(--s, 72px);
+  height: var(--s, 72px);
+  flex: none;
+  animation: orbFloat 6s ease-in-out infinite;
+}
+.ntu-app .orb-glow,
+.login-root .orb-glow {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 32%, #7ee8e0 0%, rgba(126, 232, 224, 0) 58%),
+    radial-gradient(circle at 72% 58%, #a78bfa 0%, rgba(167, 139, 250, 0) 60%),
+    radial-gradient(circle at 48% 82%, #7fb3f7 0%, rgba(127, 179, 247, 0) 58%),
+    radial-gradient(circle at 50% 50%, #8fd0f0 0%, rgba(143, 208, 240, 0) 72%);
+  filter: blur(calc(var(--s, 72px) * 0.13));
+  animation: orbShift 9s ease-in-out infinite alternate;
+}
+.ntu-app .orb-face,
+.login-root .orb-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.85));
+}
+.ntu-app .orb-face path,
+.login-root .orb-face path {
+  stroke: #fff;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  fill: none;
+}
+.ntu-app .orb-face circle,
+.login-root .orb-face circle {
+  fill: #fff;
+  stroke: none;
+}
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes orbShift {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  100% {
+    transform: rotate(24deg) scale(1.07);
+  }
+}
+.ntu-app .orb-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 0 22px;
+}
+.ntu-app .orb-stage .cap {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.28em;
+  color: var(--faint);
+  font-weight: 600;
+}

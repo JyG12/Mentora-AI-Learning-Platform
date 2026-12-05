@@ -1,0 +1,19 @@
+.ntu-app .app-toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--black);
+  color: #fff;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+  z-index: 1300;
+}
+.ntu-app .app-toast.show {
+  opacity: 1;
+}

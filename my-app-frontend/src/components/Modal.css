@@ -1,0 +1,148 @@
+.ntu-app .modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 24, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+.ntu-app .modal-bg.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.ntu-app .modal {
+  background: #fff;
+  border-radius: 18px;
+  padding: 26px;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  transform: scale(0.94);
+  transition: 0.2s;
+}
+.ntu-app .modal.wide {
+  max-width: 760px;
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+}
+.ntu-app .modal-bg.show .modal {
+  transform: scale(1);
+}
+.ntu-app .modal h3 {
+  /* A dialog's title is a section title (H2 in styles/type.css). */
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.ntu-app .modal p {
+  font-size: var(--fs-small);
+  color: var(--mut);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.ntu-app .modal .btnrow {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* The profile photo in Profile & settings: a round preview, then its buttons. */
+.ntu-app .photo-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.ntu-app .photo-preview {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e6e4d9;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: var(--fs-h2);
+}
+.ntu-app .photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ntu-app .photo-row label.pill {
+  cursor: pointer;
+}
+.ntu-app .photo-row label.pill.is-disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Plan my schedule: quick picks for how far ahead beside an exact count,
+   then the day's window side by side. */
+.ntu-app .plan-days {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ntu-app .seg {
+  display: flex;
+  background: #efede3;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+}
+.ntu-app .seg button {
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--mut);
+  transition: 0.15s;
+}
+.ntu-app .seg button.on {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.ntu-app .field.plan-num {
+  width: 72px;
+  padding: 9px 12px;
+}
+.ntu-app .plan-hours {
+  flex-wrap: nowrap;
+}
+.ntu-app .plan-hours > div {
+  flex: 1;
+  min-width: 0;
+}
+.ntu-app .modal p.plan-warn {
+  color: #a3300f;
+  margin: 10px 0 0;
+}
+
+/* Event dialog: "every [2] weeks" beside the Repeat drop-down. */
+.ntu-app .repeat-every {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+.ntu-app .repeat-every .field.time {
+  width: 64px;
+}
+
+/* Import timetable: what went wrong, under the form. */
+.ntu-app .tt-warn {
+  color: #b42318;
+}

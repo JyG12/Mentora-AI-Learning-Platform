@@ -1,0 +1,327 @@
+.ntu-app .mod-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.ntu-app .mod-head .ic {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.ntu-app .mod-head .ic:hover,
+.ntu-app .mod-head .ic:focus-visible {
+  transform: scale(1.04);
+}
+/* A small pencil on the tile's corner says it can be changed. */
+.ntu-app .mod-head .ic-edit {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+.ntu-app .mod-head h1 {
+  font-size: var(--fs-h1);
+  margin-bottom: 6px;
+}
+.ntu-app .mod-title {
+  flex: 1;
+  min-width: 220px;
+}
+.ntu-app .mod-tabs {
+  margin-bottom: 20px;
+}
+
+/* ============ UPLOAD ============ */
+/* One card: a heading, a tile per kind of file, and a footnote. The tiles
+   stay quiet (no dashed borders) until a file is dragged over one. */
+.ntu-app .upload-card {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.ntu-app .upload-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ntu-app .upload-head h3 {
+  margin-bottom: 4px;
+}
+.ntu-app .upload-head p {
+  font-size: var(--fs-body);
+  color: var(--mut);
+}
+.ntu-app .upload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ntu-app .upload-slot {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  text-align: left;
+}
+.ntu-app .upload-slot:hover,
+.ntu-app .upload-slot:focus-visible {
+  border-color: var(--faint);
+  outline: none;
+}
+.ntu-app .upload-slot.drag {
+  border: 1px dashed var(--black);
+  background: #f6fbe3;
+}
+.ntu-app .upload-slot.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ntu-app .upload-slot .ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-h3);
+  flex: none;
+}
+.ntu-app .upload-slot .info {
+  flex: 1;
+  min-width: 0;
+}
+.ntu-app .upload-slot .nm {
+  font-weight: 600;
+  font-size: var(--fs-body);
+}
+.ntu-app .upload-slot .meta {
+  font-size: var(--fs-small);
+  color: var(--mut);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.ntu-app .slot-count {
+  flex: none;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--mut);
+  background: var(--bg);
+}
+.ntu-app .slot-count.has {
+  background: var(--black);
+  color: #fff;
+}
+.ntu-app .upload-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: var(--fs-small);
+  color: var(--mut);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.ntu-app .upload-foot span {
+  flex: 1;
+  min-width: 200px;
+}
+.ntu-app .mat-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ntu-app .mat-group + .mat-group {
+  margin-top: 10px;
+}
+.ntu-app .mat-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  padding: 0 2px;
+}
+.ntu-app .file-row {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ntu-app .file-row .ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ntu-app .file-row .ic svg {
+  width: 18px;
+  height: 18px;
+}
+.ntu-app .file-row .info {
+  flex: 1;
+  min-width: 0;
+}
+.ntu-app .file-row .nm {
+  font-weight: 500;
+  font-size: var(--fs-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ntu-app .file-row .meta {
+  font-size: var(--fs-caption);
+  color: var(--mut);
+  margin-top: 3px;
+}
+
+/* ============ OUTCOMES ============ */
+.ntu-app .out {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.ntu-app .out input[type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--black);
+  margin-top: 2px;
+  cursor: pointer;
+  flex: none;
+}
+.ntu-app .out .body {
+  flex: 1;
+}
+.ntu-app .out .txt {
+  flex: 1;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+.ntu-app .out .txt.done {
+  text-decoration: line-through;
+  color: var(--faint);
+}
+.ntu-app .out .txt .field {
+  padding: 8px 10px;
+}
+.ntu-app .out .sub {
+  font-size: var(--fs-caption);
+  color: var(--mut);
+  margin-top: 4px;
+}
+.ntu-app .out .ops {
+  display: flex;
+  gap: 6px;
+}
+.ntu-app .out .ops button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--faint);
+  display: grid;
+  place-items: center;
+}
+.ntu-app .out .ops button:hover {
+  background: #efede3;
+  color: var(--ink);
+}
+.ntu-app .out .ops svg {
+  width: 14px;
+  height: 14px;
+}
+.ntu-app .outcomes-intro {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  .ntu-app .upload-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ntu-app .upload-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ntu-app .block-head.no-top {
+  margin-top: 0;
+}
+
+/* AI's reading of the course outline, awaiting the student's keep or drop.
+   Marked as provisional so it never looks like a settled outcome. */
+.ntu-app .suggest-card {
+  border-left: 3px solid var(--yellow, #f6d67b);
+  margin-bottom: 16px;
+}
+
+.ntu-app .suggest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.ntu-app .suggest-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line, #e7e3d6);
+}
+
+.ntu-app .suggest-row .txt {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-body);
+}
+
+.ntu-app .suggest-row .ops {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ntu-app .file-row .meta.why {
+  color: var(--red);
+}
+.ntu-app .file-row .meta.summary {
+  margin-top: 4px;
+  white-space: normal;
+  color: var(--ink, #222);
+  opacity: 0.8;
+}

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTU Study Platform — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f2ec; 
+  --line:#e6e4d9; 
+  --ink:#181818; 
+  --mut:#6e6d66; 
+  --faint:#a3a29a;
+  --lime:#ccf24f; 
+  --ntu-blue:#0b2478; 
+  --ntu-red:#e0212e; 
+  --black:#161616; 
+  --font-ui:'Inter',system-ui,sans-serif; 
+  --font-head:'Fraunces',Georgia,serif;
+  --ease-power3:cubic-bezier(0.33,1,0.68,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;color:inherit}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--font-head);font-weight:500;letter-spacing:-.01em}
+
+/* ============ LOGIN SCREEN LAYOUT ============ */
+#login-screen{position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.login-card{background:#fff;padding:36px;border-radius:28px;width:100%;max-width:500px;box-shadow:0 20px 40px rgba(0,0,0,.06);border:1px solid var(--line);text-align:center}
+
+/* NTU Lockup */
+.ntu-lockup{display:flex;align-items:center;gap:20px;text-align:left;margin:0 auto 22px;max-width:380px}
+.ntu-lockup .crest{width:88px;height:103px;flex:none}
+.ntu-word b{display:block;color:var(--ntu-blue);font-family:var(--font-ui);font-weight:800;font-size:21px;line-height:1.14}
+.ntu-word .rule{height:3px;background:var(--ntu-red);margin:8px 0}
+.ntu-word .sg{color:var(--ntu-red);font-weight:700;letter-spacing:.4em;font-size:14px}
+
+/* Tabs */
+.tabs{display:flex;background:#efede3;border-radius:999px;padding:3px;gap:3px;margin-bottom:18px}
+.tabs button{flex:1;border-radius:999px;padding:9px;font-size:12.5px;font-weight:600;color:var(--mut); transition: all 0.2s ease;}
+.tabs button.on{background:#fff;color:var(--ink); box-shadow: 0 2px 4px rgba(0,0,0,0.05);}
+.login-card h1{font-size:24px;margin-bottom:6px}
+.login-card .sub{color:var(--mut);margin-bottom:18px;font-size:13px}
+
+/* Form Inputs */
+.login-input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;margin-bottom:11px;font-size:14px;outline:none;background:#fff; transition: border-color 0.2s;}
+.login-input:focus{border-color:var(--black)}
+.login-btn{width:100%;padding:14px;background:var(--black);color:#fff;border-radius:12px;font-weight:600;font-size:15px;margin-top:6px; transition: background 0.2s;}
+.login-btn:hover{background:#333}
+.field{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px; outline: none;}
+.field:focus{border-color:var(--faint)}
+label.lbl{display:block;font-size:11.5px;font-weight:600;margin:14px 0 6px;color:var(--mut); text-align: left;}
+
+/* ============ ANIMATED STEPPER (REGISTER) ============ */
+.stepper{text-align:left}
+.indicators{display:flex;align-items:center;padding:6px 2px 14px}
+.s-ind{position:relative;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--mut);display:grid;place-items:center;font-weight:600;font-size:13px;cursor:pointer;transition:background .3s,border-color .3s,color .3s;flex:none;z-index:1}
+.s-ind:hover{border-color:var(--faint)}
+.s-ind.active{border-color:var(--black);color:var(--black);background:#fff}
+.s-ind.active::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:rgba(204,242,79,.6);filter:blur(6px);z-index:-1;animation:glowIn .45s ease}
+.s-ind.complete{background:var(--black);border-color:var(--black);color:#fff}
+@keyframes glowIn{from{opacity:0}to{opacity:1}}
+.s-conn{position:relative;flex:1;height:2px;border-radius:2px;background:var(--line);margin:0 12px;overflow:hidden}
+.s-conn i{position:absolute;inset:0;background:var(--black);transform-origin:left;transform:scaleX(0);transition:transform .5s var(--ease-power3)}
+.s-conn.fill i{transform:scaleX(1)}
+.step-viewport{position:relative;overflow:hidden;transition:height .45s var(--ease-power3)}
+.step-panel{padding:2px 2px 4px}
+.step-title{font-family:var(--font-ui);font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.step-title .dot{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.step-footer{display:flex;justify-content:space-between;align-items:center;padding-top:16px}
+.step-back{color:var(--mut);font-size:13px;font-weight:500;transition:.2s}
+.step-back:hover{color:var(--ink)}
+.step-back.hide{opacity:0;pointer-events:none}
+.step-next{border-radius:999px;background:var(--black);color:#fff;padding:12px 28px;font-weight:600;font-size:13.5px;transition:all .2s}
+.step-next:hover{opacity:.9}
+.step-next:active{transform:scale(.96)}
+.review-box{margin-top:6px;padding:14px;border-radius:14px;background:rgba(204,242,79,.18);border:1px solid rgba(22,22,22,.08)}
+.review-box .row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0}
+.review-box .row b{font-weight:600}
+.review-box .row span{color:var(--mut)}
+
+/* Toast Notification */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--black);color:#fff;border-radius:999px;padding:12px 22px;font-size:12.5px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:1300}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NTU CREST SVG SYMBOL ══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ntuCrest" viewBox="0 0 120 140">
+  <path d="M8 6 H112 V62 Q112 96 60 134 Q8 96 8 62 Z" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>
+  <path d="M9.5 7.5 H110.5 V38 H100 V48 H84 V38 H68 V48 H52 V38 H36 V48 H20 V38 H9.5 Z" fill="#e0212e"/>
+  <g stroke="#fff" stroke-width="2.4" fill="none">
+    <g transform="translate(30 22)"><ellipse rx="13" ry="5"/><ellipse rx="13" ry="5" transform="rotate(60)"/><ellipse rx="13" ry="5" transform="rotate(120)"/><circle r="2.2" fill="#fff" stroke="none"/></g>
+    <g transform="translate(90 22)"><ellipse rx="13" ry="5"/><ellipse rx="13" ry="5" transform="rotate(60)"/><ellipse rx="13" ry="5" transform="rotate(120)"/><circle r="2.2" fill="#fff" stroke="none"/></g>
+  </g>
+  <g transform="translate(60 22)">
+    <g fill="#d9a036"><rect x="-2" y="-14" width="4" height="7" rx="1.5"/><rect x="-2" y="-14" width="4" height="7" rx="1.5" transform="rotate(45)"/><rect x="-2" y="-14" width="4" height="7" rx="1.5" transform="rotate(90)"/><rect x="-2" y="-14" width="4" height="7" rx="1.5" transform="rotate(135)"/><rect x="-2" y="-14" width="4" height="7" rx="1.5" transform="rotate(180)"/><rect x="-2" y="-14" width="4" height="7" rx="1.5" transform="rotate(225)"/><rect x="-2" y="-14" width="4" height="7" rx="1.5" transform="rotate(270)"/><rect x="-2" y="-14" width="4" height="7" rx="1.5" transform="rotate(315)"/></g>
+    <circle r="9.5" fill="#d9a036"/><circle r="5.2" fill="#fff"/><circle r="2.8" fill="#d9a036"/>
+  </g>
+  <g>
+    <path d="M88 74 q16 -8 12 6 q-3 11 -14 9" fill="none" stroke="#d9a036" stroke-width="5" stroke-linecap="round"/>
+    <path d="M97 66 q7 -7 12 -3 q-2 9 -12 8 z" fill="#4d7ba3"/>
+    <rect x="40" y="76" width="46" height="20" rx="10" fill="#d9a036"/>
+    <rect x="47" y="90" width="7" height="24" rx="3" fill="#d9a036"/><rect x="58" y="92" width="7" height="22" rx="3" fill="#d9a036"/><rect x="69" y="92" width="7" height="22" rx="3" fill="#d9a036"/><rect x="79" y="90" width="7" height="24" rx="3" fill="#d9a036"/>
+    <path d="M46 82 q-12 -2 -12 -14" stroke="#d9a036" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g transform="translate(44 72)" fill="#4d7ba3"><path d="M0 -15 L4 -7 L-4 -7 Z"/><path d="M0 -15 L4 -7 L-4 -7 Z" transform="rotate(45)"/><path d="M0 -15 L4 -7 L-4 -7 Z" transform="rotate(90)"/><path d="M0 -15 L4 -7 L-4 -7 Z" transform="rotate(135)"/><path d="M0 -15 L4 -7 L-4 -7 Z" transform="rotate(180)"/><path d="M0 -15 L4 -7 L-4 -7 Z" transform="rotate(225)"/><path d="M0 -15 L4 -7 L-4 -7 Z" transform="rotate(270)"/><path d="M0 -15 L4 -7 L-4 -7 Z" transform="rotate(315)"/><circle r="11"/></g>
+    <circle cx="44" cy="72" r="7.5" fill="#d9a036"/>
+    <circle cx="41.5" cy="70" r="1.1" fill="#1a1a1a"/><circle cx="46.5" cy="70" r="1.1" fill="#1a1a1a"/>
+    <path d="M42 75 q2 2 4 0" stroke="#b3261e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </g>
+</symbol>
+</svg>
+
+<!-- ══════════ LOGIN / REGISTER UI ══════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    
+    <!-- NTU Branding -->
+    <div class="ntu-lockup">
+      <svg class="crest" viewBox="0 0 120 140"><use href="#ntuCrest"/></svg>
+      <div class="ntu-word">
+        <b>NANYANG<br>TECHNOLOGICAL<br>UNIVERSITY</b>
+        <div class="rule"></div>
+        <span class="sg">SINGAPORE</span>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button id="tabLogin" class="on">Log in</button>
+      <button id="tabReg">Register account</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="formLogin">
+      <h1>Welcome back</h1>
+      <p class="sub">Log in to continue your learning journey.</p>
+      <input type="email" class="login-input" id="liEmail" placeholder="Email address" value="oliver@e.ntu.edu.sg">
+      <input type="password" class="login-input" placeholder="Password" value="password">
+      <button class="login-btn" id="liBtn">Log In</button>
+    </div>
+
+    <!-- REGISTER FORM (ANIMATED STEPPER) -->
+    <div id="formReg" hidden>
+      <h1>Create your account</h1>
+      <p class="sub">Three quick steps — Protege tailors everything to you.</p>
+      
+      <div class="stepper">
+        <!-- Step Indicators -->
+        <div class="indicators" id="stepIndicators"></div>
+        
+        <!-- Step Content Viewport -->
+        <div class="step-viewport" id="stepViewport">
+          
+          <!-- Step 1 -->
+          <div class="step-panel" data-panel="1">
+            <div class="step-title"><span class="dot"></span>Account setup</div>
+            <input type="text" class="login-input" id="rgName" placeholder="Full name">
+            <input type="email" class="login-input" id="rgEmail" placeholder="NTU email (…@e.ntu.edu.sg)">
+            <input type="password" class="login-input" id="rgPass" placeholder="Password (6+ characters)">
+            <input type="password" class="login-input" id="rgPass2" placeholder="Confirm password">
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="step-panel" data-panel="2" hidden>
+            <div class="step-title"><span class="dot"></span>Your studies</div>
+            <label class="lbl" style="margin-top:0">School</label>
+            <select class="field" id="rgSchool">
+              <option>Engineering</option><option>Science</option><option>Business</option><option>Humanities</option><option>Medicine</option>
+            </select>
+            <label class="lbl">Year of study</label>
+            <select class="field" id="rgYear">
+              <option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option>
+            </select>
+            <label class="lbl">First module (optional)</label>
+            <input type="text" class="login-input" id="rgModule" placeholder="e.g. IE-101 Industrial Engineering" style="margin-bottom:0">
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="step-panel" data-panel="3" hidden>
+            <div class="step-title"><span class="dot"></span>Preferences & review</div>
+            <label class="lbl" style="margin-top:0">Daily focus goal</label>
+            <select class="field" id="rgGoal">
+              <option>25 minutes</option><option>50 minutes</option><option>75 minutes</option>
+            </select>
+            <label class="lbl">Daily reminder</label>
+            <input type="time" class="login-input" id="rgTime" value="19:00">
+            
+            <div class="review-box">
+              <div class="row"><span>Student</span><b id="rvName">—</b></div>
+              <div class="row"><span>Email</span><b id="rvEmail">—</b></div>
+              <div class="row"><span>School</span><b id="rvSchool">—</b></div>
+              <div class="row"><span>Plan</span><b id="rvGoal">—</b></div>
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Stepper Footer -->
+        <div class="step-footer">
+          <button class="step-back hide" id="stepBack">Back</button>
+          <button class="step-next" id="stepNext">Continue</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+// Simple Toast Utility
+function toast(m){
+  const t=$("#toast");
+  t.textContent=m;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h=setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+/* ============ ANIMATED STEPPER LOGIC ============ */
+const TOTAL_STEPS = 3; 
+let curStep = 1, stepBusy = false;
+
+// Build the top indicator circles and lines
+function buildIndicators(){
+  const wrap = $("#stepIndicators");
+  wrap.innerHTML = "";
+  for(let i=1; i<=TOTAL_STEPS; i++){
+    const d = document.createElement("div");
+    d.className = "s-ind";
+    d.dataset.step = i;
+    d.textContent = i;
+    // Allow clicking indicators to jump steps
+    d.onclick = () => {
+      const n = +d.dataset.step;
+      if(n !== curStep) goToStep(n, n > curStep ? 1 : -1);
+    };
+    wrap.appendChild(d);
+    
+    // Add connector line if not the last step
+    if(i < TOTAL_STEPS){
+      const c = document.createElement("div");
+      c.className = "s-conn";
+      c.dataset.conn = i;
+      c.innerHTML = "<i></i>";
+      wrap.appendChild(c);
+    }
+  }
+}
+
+// Update visual state of indicators based on current step
+function paintIndicators(){
+  $$("#stepIndicators .s-ind").forEach(d => {
+    const n = +d.dataset.step;
+    d.classList.toggle("active", n === curStep);
+    d.classList.toggle("complete", n < curStep);
+    // Swap number for checkmark if complete
+    d.innerHTML = n < curStep 
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>' 
+      : n;
+  });
+  // Fill connector lines for completed steps
+  $$("#stepIndicators .s-conn").forEach(c => c.classList.toggle("fill", +c.dataset.conn < curStep));
+}
+
+function panel(n){ return document.querySelector(`.step-panel[data-panel="${n}"]`); }
+
+// Basic validation before allowing progression
+function validateStep(n){
+  if(n === 1){
+    const name = $("#rgName").value.trim(), em = $("#rgEmail").value.trim(), p = $("#rgPass").value, p2 = $("#rgPass2").value;
+    if(!name || !em){ toast("Add your name and NTU email"); return false; }
+    if(p.length < 6 || p !== p2){ toast("Passwords must match (6+ characters)"); return false; }
+  }
+  return true;
+}
+
+// Populate the review summary on Step 3
+function paintReview(){
+  $("#rvName").textContent = $("#rgName").value.trim() || "—";
+  $("#rvEmail").textContent = $("#rgEmail").value.trim() || "—";
+  $("#rvSchool").textContent = $("#rgSchool").value + " · " + $("#rgYear").value;
+  $("#rvGoal").textContent = $("#rgGoal").value + " / day · reminder " + $("#rgTime").value;
+}
+
+// Toggle Back button visibility and Next button text
+function paintFooter(){
+  $("#stepBack").classList.toggle("hide", curStep === 1);
+  $("#stepNext").textContent = curStep === TOTAL_STEPS ? "Complete" : "Continue";
+}
+
+// Core animation logic for transitioning between steps
+function goToStep(n, dir){
+  if(stepBusy || n === curStep || n < 1 || n > TOTAL_STEPS) return;
+  if(dir > 0 && !validateStep(curStep)) return; // Block forward movement if invalid
+  
+  stepBusy = true;
+  const vp = $("#stepViewport"), oldP = panel(curStep), newP = panel(n);
+  const oldH = vp.offsetHeight;
+  
+  // 1. Animate current panel out
+  oldP.animate([
+    {transform: "translateX(0)", opacity: 1},
+    {transform: `translateX(${dir > 0 ? -24 : 24}px)`, opacity: 0}
+  ], {duration: 150, easing: "ease-in"}).onfinish = () => {
+    
+    oldP.hidden = true;
+    newP.hidden = false;
+    if(n === TOTAL_STEPS) paintReview();
+    
+    // 2. Measure new height for smooth container resize
+    vp.style.height = "auto";
+    const newH = vp.offsetHeight;
+    vp.style.height = oldH + "px";
+    void vp.offsetHeight; // Force reflow
+    
+    // 3. Prepare and animate new panel in
+    newP.style.transform = `translateX(${dir > 0 ? 24 : -24}px)`;
+    newP.style.opacity = "0";
+    vp.style.height = newH + "px"; // Triggers CSS height transition
+    
+    newP.animate([
+      {transform: `translateX(${dir > 0 ? 24 : -24}px)`, opacity: 0},
+      {transform: "translateX(0)", opacity: 1}
+    ], {duration: 280, easing: "cubic-bezier(0.33,1,0.68,1)"}).onfinish = () => {
+      newP.style.transform = "";
+      newP.style.opacity = "";
+      stepBusy = false;
+    };
+    
+    curStep = n;
+    paintIndicators();
+    paintFooter();
+  };
+}
+
+// Stepper Event Listeners
+$("#stepBack").onclick = () => goToStep(curStep - 1, -1);
+$("#stepNext").onclick = () => {
+  if(curStep < TOTAL_STEPS){
+    goToStep(curStep + 1, 1);
+    return;
+  }
+  // Final Step Completion Logic
+  if(!validateStep(1)){ goToStep(1, -1); return; }
+  
+  const name = $("#rgName").value.trim();
+  // In a real app, you would send this data to your backend API here
+  console.log("Registration Data:", {
+    name: name,
+    email: $("#rgEmail").value,
+    school: $("#rgSchool").value,
+    year: $("#rgYear").value,
+    module: $("#rgModule").value,
+    goal: $("#rgGoal").value,
+    time: $("#rgTime").value
+  });
+  
+  toast("Account created — welcome, " + (name.split(" ")[0] || "Student") + "! 🎉");
+  
+  // Simulate login success (hide screen)
+  setTimeout(() => {
+    $("#login-screen").style.display = "none";
+    // window.location.href = "/dashboard"; // Redirect in real app
+  }, 1500);
+};
+
+/* ============ TAB SWITCHING LOGIC ============ */
+$("#tabLogin").onclick = () => {
+  $("#tabLogin").classList.add("on");
+  $("#tabReg").classList.remove("on");
+  $("#formLogin").hidden = false;
+  $("#formReg").hidden = true;
+};
+
+$("#tabReg").onclick = () => {
+  $("#tabReg").classList.add("on");
+  $("#tabLogin").classList.remove("on");
+  $("#formReg").hidden = false;
+  $("#formLogin").hidden = true;
+  // Reset viewport height when switching to stepper
+  const vp = $("#stepViewport");
+  vp.style.height = "auto";
+};
+
+/* ============ SIMPLE LOGIN LOGIC ============ */
+$("#liBtn").onclick = () => {
+  const email = $("#liEmail").value;
+  if(!email) { toast("Please enter your email"); return; }
+  
+  toast("Logging in...");
+  setTimeout(() => {
+    $("#login-screen").style.display = "none";
+    // window.location.href = "/dashboard"; // Redirect in real app
+  }, 800);
+};
+
+// Initialize Stepper on load
+buildIndicators();
+paintIndicators();
+paintFooter();
+
+</script>
+</body>
+</html>

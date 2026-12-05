@@ -1,0 +1,71 @@
+.ntu-app .streak-wrap {
+  position: relative;
+}
+.ntu-app .streak-pill {
+  gap: 6px;
+  font-weight: 600;
+}
+.ntu-app .streak-pill .bolt {
+  color: #f59e0b;
+}
+.ntu-app .streak-pill.cold .bolt {
+  color: var(--faint);
+}
+.ntu-app .streak-pop {
+  width: 240px;
+}
+.ntu-app .streak-big {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+}
+.ntu-app .streak-big .bolt {
+  width: 22px;
+  height: 22px;
+  color: #f59e0b;
+}
+.ntu-app .streak-hint {
+  margin: 4px 0 14px;
+  font-size: var(--fs-small);
+  color: var(--mut);
+}
+.ntu-app .streak-week {
+  display: flex;
+  justify-content: space-between;
+}
+.ntu-app .streak-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.ntu-app .streak-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #efede3;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.ntu-app .streak-dot svg {
+  width: 12px;
+  height: 12px;
+}
+.ntu-app .streak-dot.on {
+  background: #f59e0b;
+}
+.ntu-app .streak-letter {
+  font-size: var(--fs-caption);
+  color: var(--mut);
+}
+.ntu-app .streak-total {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-body);
+  font-weight: 500;
+}

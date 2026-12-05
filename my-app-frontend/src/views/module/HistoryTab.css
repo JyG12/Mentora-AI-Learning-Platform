@@ -1,0 +1,61 @@
+/* History: every finished quiz in the module, newest first. */
+.ntu-app .history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.ntu-app .history-stat {
+  padding: 14px 16px;
+}
+.ntu-app .history-stat strong {
+  display: block;
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+}
+.ntu-app .quiz-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ntu-app .quiz-row .info {
+  flex: 1;
+  min-width: 0;
+}
+.ntu-app .quiz-row .nm {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ntu-app .score-pill {
+  flex: none;
+  min-width: 52px;
+  padding: 6px 0;
+  border-radius: 999px;
+  text-align: center;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  background: var(--yellow, #f6d67b);
+  color: #161616;
+}
+.ntu-app .score-pill.good {
+  background: #ccf24f;
+}
+.ntu-app .score-pill.low {
+  background: #fdecec;
+  color: var(--red);
+}
+@media (max-width: 560px) {
+  .ntu-app .history-stats {
+    grid-template-columns: 1fr;
+  }
+  .ntu-app .quiz-row {
+    flex-wrap: wrap;
+  }
+}

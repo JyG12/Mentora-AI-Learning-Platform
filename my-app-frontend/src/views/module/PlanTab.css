@@ -1,0 +1,162 @@
+/* Course outline: Week 1's date, the assessment list and the weekly topics. */
+
+.ntu-app .plan-intro {
+  max-width: 70ch;
+  margin: 0 0 16px;
+}
+
+.ntu-app .plan-hint {
+  margin-top: 10px;
+}
+
+/* Assessments: a plain list, soonest first. Each row reads date, name, then
+   weight; clicking one opens its fields underneath in a labelled form. */
+.ntu-app .assess-list {
+  border: 1px solid var(--line, #e7e3d6);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card, #fff);
+}
+.ntu-app .assess-list > * + * {
+  border-top: 1px solid var(--line, #e7e3d6);
+}
+.ntu-app .assess-item {
+  display: grid;
+  grid-template-columns: 76px 1fr auto 18px;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.ntu-app .assess-list > .assess-item:first-child {
+  border-top: 0;
+}
+.ntu-app .assess-item:hover,
+.ntu-app .assess-item:focus-visible {
+  background: var(--bg2, #faf8f2);
+}
+.ntu-app .assess-when {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-caption);
+  color: var(--mut, #7c776a);
+}
+.ntu-app .assess-when strong {
+  font-size: var(--fs-body);
+  color: var(--black, #1d1d1b);
+}
+.ntu-app .assess-when.needs strong,
+.ntu-app .assess-when.needs span {
+  color: var(--red, #e5484d);
+}
+.ntu-app .assess-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--fs-small);
+}
+.ntu-app .assess-main strong {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.ntu-app .assess-main strong,
+.ntu-app .assess-main .mut {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ntu-app .assess-wt {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ntu-app .assess-edit {
+  color: var(--mut, #7c776a);
+}
+
+.ntu-app .assess-editor {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 14px;
+  background: var(--bg2, #faf8f2);
+}
+.ntu-app .assess-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--mut, #7c776a);
+}
+.ntu-app .assess-editor .wide {
+  grid-column: 1 / -1;
+}
+.ntu-app .assess-editor .field {
+  padding: 8px 10px;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--black, #1d1d1b);
+}
+.ntu-app .assess-editor select.field {
+  padding-right: 34px;
+  background-position: right 10px center;
+}
+.ntu-app .assess-editor .field.needs {
+  border-color: #e67c73;
+  box-shadow: 0 0 0 2px rgba(230, 124, 115, 0.15);
+}
+/* Weekly topics reuse the assessment rows, without the weight column. */
+.ntu-app .week-item {
+  grid-template-columns: 76px 1fr 18px;
+}
+.ntu-app .assess-editor .editor-title {
+  font-size: var(--fs-body);
+}
+.ntu-app .assess-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ntu-app .assess-actions .spacer {
+  flex: 1;
+}
+
+@media (max-width: 560px) {
+  .ntu-app .assess-item {
+    grid-template-columns: 64px 1fr auto;
+  }
+  .ntu-app .week-item {
+    grid-template-columns: 64px 1fr;
+  }
+  .ntu-app .assess-edit {
+    display: none;
+  }
+  .ntu-app .assess-editor {
+    grid-template-columns: 1fr;
+  }
+}
+.ntu-app .alert-card {
+  border-color: #f0b4ae;
+  background: #fdf1ef;
+  margin-bottom: 12px;
+  font-size: var(--fs-body);
+}
+
+/* The page title, with which teaching week it is now. */
+.ntu-app .plan-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}

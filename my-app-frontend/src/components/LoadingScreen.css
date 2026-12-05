@@ -1,0 +1,179 @@
+/* ============ BOOT LOADER ============ */
+.ntu-app.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 32px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(204, 242, 79, 0.28) 0%, rgba(204, 242, 79, 0) 46%),
+    var(--bg);
+  transition: opacity 0.4s var(--ease-power3);
+}
+.ntu-app.boot-screen.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boot-screen .boot-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+}
+.boot-screen .boot-brand-sub {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--mut);
+}
+.boot-screen .boot-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 3px rgba(204, 242, 79, 0.35);
+}
+
+.boot-screen .boot-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 6vh;
+}
+
+/* Mentora's lion on the colour the student picked for their mascot. */
+.boot-screen .boot-face {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 36px;
+  animation: bootBob 2.4s ease-in-out infinite;
+}
+/* The colour circle stays hidden until the student's colour is known, then
+   grows in behind the lion; never a placeholder colour first. */
+.boot-screen .boot-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 18px 40px -18px rgba(22, 22, 22, 0.35);
+  transition: opacity 0.8s ease;
+}
+.boot-screen .boot-disc.on {
+  opacity: 1;
+}
+/* The lion pops in on its own first (once per page load). */
+.boot-screen .boot-lion {
+  position: relative;
+  display: grid;
+}
+.boot-screen .boot-lion.enter {
+  animation: bootLionIn 0.7s var(--spring) both;
+}
+
+.boot-screen .boot-title {
+  font-size: var(--fs-h1);
+  margin-bottom: 8px;
+}
+.boot-screen .boot-status {
+  color: var(--mut);
+  font-size: var(--fs-body);
+  min-height: 20px;
+  animation: bootFade 0.35s var(--ease-power3);
+}
+.boot-screen .boot-bar {
+  position: relative;
+  width: 180px;
+  height: 4px;
+  margin-top: 20px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.boot-screen .boot-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  border-radius: 99px;
+  background: var(--black);
+  animation: bootSlide 1.3s var(--ease-power3) infinite;
+}
+.boot-screen .boot-note {
+  max-width: 340px;
+  margin-top: 18px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+@keyframes bootBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes bootLionIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bootSlide {
+  from {
+    left: -40%;
+  }
+  to {
+    left: 100%;
+  }
+}
+@keyframes bootFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .ntu-app.boot-screen {
+    padding: 20px 16px;
+  }
+  .boot-screen .boot-title {
+    font-size: var(--fs-h2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-screen .boot-face,
+  .boot-screen .boot-lion,
+  .boot-screen .boot-status,
+  .boot-screen .lion,
+  .boot-screen .lion * {
+    animation: none !important;
+  }
+
+  .boot-screen .boot-bar i {
+    animation-duration: 3s;
+  }
+}

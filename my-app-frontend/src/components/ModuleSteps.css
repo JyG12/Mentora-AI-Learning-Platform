@@ -1,0 +1,145 @@
+/* ============ MODULE SETUP STEPS ============ */
+.ntu-app .mod-steps {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  display: grid;
+  gap: 16px;
+}
+.ntu-app .ms-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ntu-app .ms-head h2 {
+  font-size: var(--fs-h2);
+}
+.ntu-app .ms-count {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+.ntu-app .ms-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ntu-app .ms-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mut);
+  min-width: 0;
+}
+/* The line joining each step to the next. */
+.ntu-app .ms-step:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  min-width: 12px;
+  background: var(--line);
+  border-radius: 2px;
+}
+.ntu-app .ms-step.done:not(:last-child)::after {
+  background: var(--black);
+}
+.ntu-app .ms-step .c {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--line-d);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  flex: none;
+  background: #fff;
+}
+.ntu-app .ms-step .t {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.ntu-app .ms-step b {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.ntu-app .ms-step small {
+  font-size: var(--fs-caption);
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ntu-app .ms-step.now {
+  color: var(--ink);
+}
+.ntu-app .ms-step.now .c {
+  border-color: var(--black);
+  background: var(--lime);
+}
+.ntu-app .ms-step.done {
+  color: var(--ink);
+}
+.ntu-app .ms-step.done .c {
+  border-color: var(--black);
+  background: var(--black);
+  color: #fff;
+}
+.ntu-app .ms-step.locked .c {
+  border-style: dashed;
+  color: var(--faint);
+}
+.ntu-app .ms-next {
+  background: #efede3;
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ntu-app .ms-next p {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  flex: 1;
+  min-width: 220px;
+}
+.ntu-app .ms-next .btn-row {
+  margin: 0;
+}
+
+/* What the current step needs, under the steps. */
+.ntu-app .ms-panel {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.ntu-app .ms-panel > * {
+  width: 100%;
+}
+.ntu-app .ms-panel .btn-row {
+  margin: 0;
+  align-items: center;
+}
+.ntu-app .ms-typing-done {
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .ntu-app .ms-track {
+    grid-template-columns: 1fr;
+  }
+  .ntu-app .ms-step:not(:last-child)::after {
+    display: none;
+  }
+}

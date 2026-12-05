@@ -1,0 +1,52 @@
+.ntu-app .dl {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ntu-app .dl .ic {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--yellow);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ntu-app .dl .ic svg {
+  width: 18px;
+  height: 18px;
+}
+.ntu-app .dl .info {
+  flex: 1;
+}
+.ntu-app .dl .nm {
+  font-weight: 500;
+  font-size: var(--fs-body);
+}
+.ntu-app .dl .sub {
+  font-size: var(--fs-caption);
+  color: var(--mut);
+  margin-top: 3px;
+}
+.ntu-app .count {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+.ntu-app .count.soon {
+  background: var(--red-l);
+  color: var(--red);
+}
+.ntu-app .count.ok {
+  background: var(--yellow);
+  color: #6b5200;
+}
+.ntu-app .count.far {
+  background: #efede3;
+  color: var(--mut);
+}

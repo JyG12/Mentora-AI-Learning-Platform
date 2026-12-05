@@ -1,0 +1,184 @@
+/* The minute-accurate week/day grid (TimeGrid.tsx). The head, all-day strip
+   and scroll box reuse the .wk-* rules in CalendarView.css. */
+.ntu-app .tg-body {
+  display: grid;
+  position: relative;
+}
+.ntu-app .tg-times {
+  position: relative;
+}
+.ntu-app .tg-time {
+  position: absolute;
+  right: 6px;
+  transform: translateY(-50%);
+  font-size: var(--fs-micro);
+  color: var(--faint);
+}
+.ntu-app .tg-col {
+  position: relative;
+  border-left: 1px solid var(--line);
+}
+.ntu-app .tg-col.today {
+  background: rgba(204, 242, 79, 0.08);
+}
+.ntu-app .tg-hour {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 56px;
+  border-top: 1px solid var(--line);
+}
+.ntu-app .tg-slot {
+  display: block;
+  width: 100%;
+  height: 50%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.ntu-app .tg-slot.half {
+  border-top: 1px dashed rgba(0, 0, 0, 0.05);
+}
+.ntu-app .tg-slot:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.ntu-app .tg-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px solid #d50000;
+  z-index: 5;
+  pointer-events: none;
+}
+.ntu-app .tg-now-dot {
+  position: absolute;
+  left: -4px;
+  top: -5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d50000;
+}
+
+.ntu-app .tg-ev {
+  position: absolute;
+  border-radius: 7px;
+  padding: 3px 6px;
+  font-size: var(--fs-micro);
+  line-height: 1.25;
+  overflow: hidden;
+  cursor: grab;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  user-select: none;
+  touch-action: none;
+  z-index: 2;
+  transition: box-shadow 0.15s;
+}
+.ntu-app .tg-ev:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  z-index: 3;
+}
+.ntu-app .tg-ev.ro {
+  cursor: pointer;
+}
+.ntu-app .tg-ev.dragging {
+  opacity: 0.85;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  z-index: 6;
+  cursor: grabbing;
+}
+.ntu-app .tg-ev.ghost {
+  pointer-events: none;
+}
+.ntu-app .tg-ev.saving {
+  opacity: 0.5;
+}
+.ntu-app .tg-ev-t {
+  font-weight: 700;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+.ntu-app .tg-ev-n {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.ntu-app .tg-grip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7px;
+  cursor: ns-resize;
+}
+.ntu-app .tg-grip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 22px;
+  height: 2px;
+  margin-left: -11px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.18);
+  opacity: 0;
+}
+.ntu-app .tg-ev:hover .tg-grip::after {
+  opacity: 1;
+}
+
+/* Agenda: the next fortnight as a list. */
+.ntu-app .agenda-day {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.ntu-app .agenda-day:first-child {
+  border-top: 0;
+}
+.ntu-app .agenda-day .when {
+  font-weight: 700;
+  font-size: var(--fs-body);
+}
+.ntu-app .agenda-day .when span {
+  display: block;
+  font-size: var(--fs-caption);
+  color: var(--mut);
+  font-weight: 500;
+}
+.ntu-app .agenda-day.today .when {
+  color: #4a6b00;
+}
+.ntu-app .agenda-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.ntu-app .agenda-row:hover {
+  background: #f6f5ee;
+}
+.ntu-app .agenda-row .t {
+  width: 92px;
+  font-size: var(--fs-caption);
+  color: var(--mut);
+  flex: none;
+}
+.ntu-app .agenda-row .n {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+.ntu-app .agenda-row .s {
+  font-size: var(--fs-caption);
+  color: var(--mut);
+}

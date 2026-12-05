@@ -1,0 +1,204 @@
+/* ============ FRIENDS ============ */
+.ntu-app .friends-page h4 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.ntu-app .fr-top {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.ntu-app .fr-me {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.ntu-app .fr-me-text {
+  min-width: 0;
+  flex: 1;
+}
+.ntu-app .fr-me-text p {
+  margin: 8px 0 0;
+}
+.ntu-app .fr-tag-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.ntu-app .fr-tag {
+  font-family: var(--font-head);
+  font-size: var(--fs-h2, 22px);
+  font-weight: 600;
+  margin-right: 6px;
+  overflow-wrap: anywhere;
+}
+.ntu-app .fr-tag-num {
+  color: var(--mut);
+  font-weight: 500;
+}
+.ntu-app .fr-rename {
+  width: 200px;
+  padding: 8px 12px;
+}
+.ntu-app .fr-add-row {
+  display: flex;
+  gap: 8px;
+}
+.ntu-app .fr-add-row .field {
+  flex: 1;
+  min-width: 0;
+}
+.ntu-app .fr-error {
+  margin: 8px 0 0;
+  color: #c0392b;
+  font-size: var(--fs-small);
+}
+.ntu-app .fr-requests {
+  margin-bottom: 16px;
+}
+
+.ntu-app .fr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+.ntu-app .fr-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.ntu-app .fr-row:first-of-type {
+  border-top: 0;
+}
+.ntu-app .fr-who {
+  flex: 1;
+  min-width: 0;
+}
+.ntu-app .fr-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ntu-app .fr-photo {
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.ntu-app .fr-face {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.ntu-app .fr-live {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2fb36b;
+  border: 2px solid var(--card, #fff);
+}
+.ntu-app .fr-live-text {
+  color: #2a9d5c;
+  font-weight: 600;
+}
+.ntu-app .fr-today {
+  text-align: right;
+}
+.ntu-app .fr-mins {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ntu-app .fr-remove {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--faint);
+  font-size: 18px;
+  line-height: 1;
+}
+.ntu-app .fr-remove:hover {
+  background: #efede3;
+  color: var(--ink);
+}
+
+.ntu-app .fr-board-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ntu-app .fr-periods {
+  display: inline-flex;
+  background: #efede3;
+  border-radius: 999px;
+  padding: 3px;
+  margin-bottom: 12px;
+}
+.ntu-app .fr-periods button {
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--mut);
+}
+.ntu-app .fr-periods button.on {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.ntu-app .fr-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ntu-app .fr-board li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+.ntu-app .fr-board li.me {
+  background: color-mix(in srgb, var(--lime) 35%, transparent);
+}
+.ntu-app .fr-board .fr-name {
+  flex: 1;
+  min-width: 0;
+}
+.ntu-app .fr-rank {
+  width: 26px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--mut);
+}
+
+@media (max-width: 760px) {
+  .ntu-app .fr-top {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .ntu-app .fr-me {
+    align-items: flex-start;
+  }
+  .ntu-app .fr-requests .fr-row {
+    flex-wrap: wrap;
+  }
+  .ntu-app .fr-requests .fr-who {
+    flex-basis: calc(100% - 56px);
+  }
+}

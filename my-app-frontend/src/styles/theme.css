@@ -1,0 +1,527 @@
+/* Design tokens + primitives shared by every view of the study platform.
+   Everything is scoped under .ntu-app so it can never leak into the login
+   page, which ships its own stylesheet. */
+
+:root {
+  --bg: #f3f2ec;
+  --card: #fcfcfa;
+  --line: #e6e4d9;
+  --line-d: #d2d0c4;
+  --ink: #181818;
+  --mut: #6e6d66;
+  --faint: #a3a29a;
+  --lime: #ccf24f;
+  --teal: #aadde6;
+  --yellow: #f5d67b;
+  --red: #e5484d;
+  --red-l: #fdecec;
+  --ntu-blue: #0b2478;
+  --ntu-red: #e0212e;
+  --black: #161616;
+  --r: 16px;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-head: 'Fraunces', Georgia, serif;
+  --ease-power3: cubic-bezier(0.33, 1, 0.68, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============ BASE ============ */
+.ntu-app,
+.ntu-app *,
+.ntu-app *::before,
+.ntu-app *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.ntu-app {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--fs-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+.ntu-app button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+.ntu-app input,
+.ntu-app select,
+.ntu-app textarea {
+  font-family: inherit;
+  color: inherit;
+}
+.ntu-app {
+  line-height: var(--lh-body);
+}
+/* Headings by level (see styles/type.css). Anything with its own rule
+   overrides the size; the family split stays: serif for h1 and h2, sans
+   for h3 and h4. */
+.ntu-app h1,
+.ntu-app h2 {
+  font-family: var(--font-head);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: var(--lh-tight);
+}
+.ntu-app h1 {
+  font-size: var(--fs-h1);
+}
+.ntu-app h2 {
+  font-size: var(--fs-h2);
+}
+.ntu-app h3,
+.ntu-app h4 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: var(--lh-snug);
+}
+.ntu-app h3 {
+  font-size: var(--fs-h3);
+}
+.ntu-app h4 {
+  font-size: var(--fs-body);
+}
+
+/* ============ SHELL ============ */
+.ntu-app .app-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 100vh;
+}
+.ntu-app main {
+  padding: 8px 40px 90px;
+  max-width: 1460px;
+}
+
+/* ============ PRIMITIVES ============ */
+.ntu-app .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 20px;
+}
+.ntu-app .block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 32px 0 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ntu-app .block-head h2 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.ntu-app .block-head .link {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--mut);
+  cursor: pointer;
+}
+.ntu-app .mut {
+  color: var(--mut);
+}
+.ntu-app .tiny {
+  font-size: var(--fs-caption);
+}
+.ntu-app .t12 {
+  font-size: var(--fs-small);
+}
+.ntu-app .btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ntu-app .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+.ntu-app .chip.live {
+  background: var(--lime);
+  border-color: transparent;
+  font-weight: 700;
+}
+.ntu-app .pill {
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 500;
+  font-size: var(--fs-body);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.15s;
+}
+.ntu-app .pill svg {
+  width: 15px;
+  height: 15px;
+}
+.ntu-app .pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ntu-app .pill.white {
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.ntu-app .pill.white:hover {
+  border-color: var(--faint);
+}
+.ntu-app .pill.yellow {
+  background: var(--yellow);
+}
+.ntu-app .pill.black {
+  background: var(--black);
+  color: #fff;
+}
+.ntu-app .pill.black:hover {
+  background: #000;
+}
+.ntu-app .field {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: var(--fs-body);
+}
+/* Dropdowns draw their own arrow, inset from the edge, since the browser's
+   ignores the padding and sits on the border. */
+.ntu-app select.field {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6a63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 38px;
+}
+.ntu-app .field:focus {
+  outline: none;
+  border-color: var(--faint);
+}
+.ntu-app textarea.field {
+  min-height: 130px;
+  resize: vertical;
+}
+.ntu-app label.lbl {
+  display: block;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  margin: 14px 0 6px;
+  color: var(--mut);
+}
+.ntu-app .crumb {
+  font-size: var(--fs-small);
+  color: var(--mut);
+  margin-bottom: 14px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.ntu-app .crumb button {
+  color: var(--mut);
+  font-size: var(--fs-small);
+}
+.ntu-app .explain {
+  background: #efede3;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: var(--fs-small);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.ntu-app .status {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.ntu-app .status.ready {
+  background: #e9f9ef;
+  color: #16a34a;
+}
+.ntu-app .status.proc {
+  background: var(--yellow);
+  color: #6b5200;
+}
+.ntu-app .status.error {
+  background: #fdecec;
+  color: #b42318;
+}
+
+/* Segmented toggle, used by the calendar modes and the classroom tabs. */
+.ntu-app .cal-mode {
+  display: inline-flex;
+  background: #e9e7dd;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+}
+.ntu-app .cal-mode button {
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--mut);
+}
+.ntu-app .cal-mode button.on {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* ============ TASK ROWS (home + calendar) ============ */
+.ntu-app .tasks-col {
+  display: grid;
+  gap: 10px;
+}
+.ntu-app .task {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.ntu-app .task input[type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--black);
+  cursor: pointer;
+  flex: none;
+}
+.ntu-app .task .info {
+  flex: 1;
+}
+.ntu-app .task .t {
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+.ntu-app .task .t.done {
+  text-decoration: line-through;
+  color: var(--faint);
+}
+.ntu-app .task .s {
+  font-size: var(--fs-caption);
+  color: var(--mut);
+  margin-top: 3px;
+}
+.ntu-app .task .ops button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--faint);
+  display: grid;
+  place-items: center;
+}
+.ntu-app .task .ops button:hover {
+  background: #efede3;
+  color: var(--ink);
+}
+.ntu-app .task .ops svg {
+  width: 14px;
+  height: 14px;
+}
+.ntu-app .add-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ntu-app .add-row .field {
+  flex: 1;
+}
+
+/* ============ EMPTY STATES ============ */
+.ntu-app .empty {
+  text-align: center;
+  color: var(--mut);
+}
+
+@media (max-width: 900px) {
+  .ntu-app main {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* ============ UTILITIES FOR THE CONVERTED VIEWS ============ */
+/* The prototype set these inline; as classes they stay out of the JSX. */
+.ntu-app .block-head.flush {
+  margin-top: 0;
+}
+.ntu-app .block-head.flush h2 {
+  /* A card's own title (Home's To-do, Coming up…): H2, so the serif. */
+  font-family: var(--font-head);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-size: var(--fs-h2);
+}
+.ntu-app .field.spaced,
+.ntu-app .pill.spaced {
+  margin-top: 10px;
+}
+.ntu-app label.lbl.flush {
+  margin-top: 0;
+}
+.ntu-app .event-when {
+  gap: 10px;
+  align-items: center;
+}
+.ntu-app .event-when .field {
+  margin: 0;
+}
+.ntu-app .event-to {
+  font-size: var(--fs-small);
+  color: var(--mut);
+}
+.ntu-app .field.time {
+  width: 130px;
+}
+/* Shorter than the 130px default textarea: notes are a line or two, and the
+   dialog already has plenty to scroll past. */
+.ntu-app textarea.field.notes {
+  min-height: 74px;
+}
+/* A checkbox and its label on one line, e.g. "All day" in the event dialog. */
+.ntu-app label.check-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  margin: 16px 0 2px;
+  cursor: pointer;
+}
+.ntu-app label.check-row input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--black);
+  cursor: pointer;
+}
+
+/* The event dialog's colour picker: two rows of round swatches, each a label
+   around a hidden radio. The first is the type's own colour, marked with a
+   dashed ring so it reads as "no colour of its own". */
+.ntu-app .color-pick .color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ntu-app .color-pick .color-row + .color-row {
+  margin-top: 10px;
+}
+.ntu-app .color-pick .color-note {
+  margin-top: 8px;
+  font-size: var(--fs-caption);
+  color: var(--mut);
+}
+.ntu-app .color-pick .swatch {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.ntu-app .color-pick .swatch.by-type {
+  outline: 1px dashed var(--faint);
+  outline-offset: 2px;
+}
+.ntu-app .color-pick input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ntu-app .color-pick .swatch:has(input:checked) {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+.ntu-app .color-pick .swatch:has(input:focus-visible) {
+  outline: 2px solid var(--black);
+  outline-offset: 4px;
+}
+.ntu-app .color-pick .swatch:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Where, notes and type, under the event's date line. */
+.ntu-app .event-extra {
+  margin-top: 12px;
+}
+.ntu-app .event-extra > div + div {
+  margin-top: 6px;
+}
+.ntu-app .event-extra .event-notes {
+  white-space: pre-wrap;
+}
+.ntu-app .btnrow.detail-row {
+  justify-content: flex-start;
+}
+.ntu-app .pill.white.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+/* The armed half of a confirm-then-delete: filled, so it cannot be mistaken
+   for the outlined button that only asks the question.
+
+   Named danger-solid rather than danger on purpose. As `.pill.danger` it had
+   the same specificity as `.pill.white` but came later in the file, so it won
+   the background on the outlined `.pill.white.danger` above -- which kept its
+   red text. Red on red. */
+.ntu-app .pill.danger-solid {
+  background: var(--red);
+  color: #fff;
+}
+.ntu-app .pill.danger-solid:hover {
+  background: #cf3b40;
+}
+.ntu-app .test-status {
+  margin-top: 12px;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  word-break: break-word;
+}
+.ntu-app .test-status.ok {
+  color: #1c7c3c;
+}
+.ntu-app .test-status.err {
+  color: var(--red);
+}
+
+/* A list's heading with its count, as in the Calendar's day panel and Home's
+   Coming up: the planner's blocks, then everything else. */
+.ntu-app .side-sec-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.ntu-app .side-sec-h .chip {
+  padding: 2px 8px;
+}
+.ntu-app .side-sec-h .title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

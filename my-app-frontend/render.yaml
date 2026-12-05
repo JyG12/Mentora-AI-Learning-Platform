@@ -1,0 +1,25 @@
+# Render Blueprint for the frontend.
+# Dashboard -> New -> Blueprint -> pick this repo, and Render creates the
+# service below. Every push to master then rebuilds and redeploys it.
+#
+# A Node web service (server.js) rather than a static site: it serves the
+# built pages from dist/ and proxies /api/* to the Flask backend, and it is
+# where any server-side routes of the frontend's own go.
+services:
+  - type: web
+    name: my-app-frontend
+    runtime: node
+    repo: https://github.com/A1ish4/my-app-frontend
+    branch: master
+    plan: free
+    # --include=dev: the build needs vite and typescript even if NODE_ENV=production.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # The Flask backend that /api/* is proxied to.
+      - key: BACKEND_URL
+        value: https://my-app-backend-yjom.onrender.com

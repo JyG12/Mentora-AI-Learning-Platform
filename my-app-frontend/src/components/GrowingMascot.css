@@ -1,0 +1,138 @@
+/* The mascot with what it is wearing (GrowingMascot.tsx, MascotGear.tsx).
+   Everything is placed as a share of the circle (--gm-box), so it scales
+   from the leaderboard's 36px to the Focus page's 128px. The gear sits
+   outside the circle, so nothing here clips it. */
+.ntu-app .growing-mascot {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+.ntu-app .growing-mascot > .mascot-face {
+  position: relative;
+  transition: filter 0.4s;
+}
+.ntu-app .growing-mascot.has-scene > .mascot-face {
+  box-shadow: 0 0 0 calc(var(--gm-box) * 0.035) #fff;
+}
+.ntu-app .growing-mascot.sleepy > .mascot-face {
+  filter: saturate(0.45) brightness(0.92);
+}
+.ntu-app .growing-mascot.sleepy > .mascot-face .mascot-fig {
+  animation: gmDoze 3.2s ease-in-out infinite;
+}
+
+.ntu-app .gm-scene {
+  position: absolute;
+  inset: calc(var(--gm-box) * -0.22);
+  border-radius: 24%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ntu-app .gm-scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ntu-app .gm-hat,
+.ntu-app .gm-neck,
+.ntu-app .gm-held {
+  position: absolute;
+  pointer-events: none;
+}
+.ntu-app .gm-hat svg,
+.ntu-app .gm-neck svg,
+.ntu-app .gm-held svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
+}
+.ntu-app .gm-hat {
+  left: 50%;
+  top: calc(var(--gm-box) * -0.2);
+  width: calc(var(--gm-box) * 0.56);
+  transform: translateX(-50%) rotate(-8deg);
+}
+.ntu-app .gm-hat-beanie {
+  top: calc(var(--gm-box) * -0.16);
+  width: calc(var(--gm-box) * 0.6);
+  transform: translateX(-50%) rotate(-4deg);
+}
+.ntu-app .gm-hat-party {
+  top: calc(var(--gm-box) * -0.34);
+  width: calc(var(--gm-box) * 0.34);
+  transform: translateX(-30%) rotate(12deg);
+}
+.ntu-app .gm-hat-wizard {
+  top: calc(var(--gm-box) * -0.42);
+  width: calc(var(--gm-box) * 0.6);
+}
+.ntu-app .gm-neck {
+  left: 50%;
+  bottom: calc(var(--gm-box) * -0.08);
+  width: calc(var(--gm-box) * 0.62);
+  transform: translateX(-50%);
+}
+.ntu-app .gm-neck-bowtie {
+  bottom: calc(var(--gm-box) * -0.04);
+  width: calc(var(--gm-box) * 0.34);
+}
+.ntu-app .gm-neck-medal {
+  bottom: calc(var(--gm-box) * -0.16);
+  width: calc(var(--gm-box) * 0.3);
+}
+.ntu-app .gm-held {
+  right: calc(var(--gm-box) * -0.1);
+  bottom: calc(var(--gm-box) * -0.02);
+  width: calc(var(--gm-box) * 0.38);
+  transform: rotate(10deg);
+}
+
+.ntu-app .gm-zz {
+  position: absolute;
+  right: calc(var(--gm-box) * -0.04);
+  top: calc(var(--gm-box) * -0.04);
+  font-family: var(--font-head);
+  font-size: calc(var(--gm-box) * 0.22);
+  font-weight: 600;
+  color: #6b7bb0;
+  line-height: 1;
+  pointer-events: none;
+  animation: gmFloat 2.6s ease-in-out infinite;
+}
+.ntu-app .gm-zz small {
+  font-size: 0.7em;
+  vertical-align: super;
+}
+.ntu-app .gm-level {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--gm-box) * -0.3);
+  transform: translateX(-50%);
+  background: var(--black);
+  color: #fff;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@keyframes gmFloat {
+  50% {
+    transform: translateY(-18%);
+    opacity: 0.7;
+  }
+}
+@keyframes gmDoze {
+  50% {
+    transform: rotate(-6deg) translateY(3%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ntu-app .gm-zz,
+  .ntu-app .growing-mascot.sleepy > .mascot-face .mascot-fig {
+    animation: none;
+  }
+}

@@ -1,0 +1,483 @@
+.ntu-app .cal-headbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.ntu-app .cal-headbar h3 {
+  /* The month or week being shown: a section title, so the serif. */
+  font-family: var(--font-head);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-size: var(--fs-h2);
+  min-width: 0;
+}
+/* Second row: the view switch pinned left, date navigation right. */
+.ntu-app .cal-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: -4px 0 16px;
+}
+/* "Syncing…" sits to the left of the arrows without taking any room, so
+   nothing in the row shifts while a view loads. */
+.ntu-app .cal-subright {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ntu-app .cal-subright .cal-sync {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ntu-app .cal-tools {
+  align-items: center;
+}
+.ntu-app .cal-nav {
+  display: flex;
+  gap: 8px;
+}
+.ntu-app .cal-nav button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  display: grid;
+  place-items: center;
+}
+.ntu-app .cal-nav button.wide {
+  width: auto;
+  padding: 0 12px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+.ntu-app .cal-wrap {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+}
+.ntu-app .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.ntu-app .cal-dow {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--faint);
+  text-align: center;
+  padding: 6px 0;
+}
+.ntu-app .cal-day {
+  aspect-ratio: 1;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 7px 8px;
+  cursor: pointer;
+  /* A double click adds an event; it should not also highlight the date. */
+  user-select: none;
+  position: relative;
+}
+.ntu-app .cal-day.other {
+  opacity: 0.32;
+}
+.ntu-app .cal-day.today {
+  /* The student's mascot colour (CalendarView sets --today-bg). Every one is
+     light, so the ink stays dark; the hairline keeps white visible. */
+  background: var(--today-bg, var(--lime));
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(22, 22, 22, 0.12);
+}
+.ntu-app .cal-day .ev {
+  position: absolute;
+  bottom: 7px;
+  left: 8px;
+  display: flex;
+  gap: 3px;
+}
+.ntu-app .cal-day .ev i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+.ntu-app .cal-day.sel {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
+}
+
+.ntu-app .side-h {
+  font-size: var(--fs-h3);
+  margin-bottom: 12px;
+}
+.ntu-app .card.dashed {
+  border-style: dashed;
+  text-align: center;
+  color: var(--mut);
+  font-size: var(--fs-small);
+  padding: 22px;
+}
+.ntu-app .task.clickable {
+  cursor: pointer;
+}
+.ntu-app .ev-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* ============ WEEK / DAY GRID ============ */
+.ntu-app .wk {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ntu-app .wk-head {
+  display: grid;
+  border-bottom: 1px solid var(--line);
+  background: #fbfaf5;
+}
+.ntu-app .wk-hd {
+  padding: 10px 6px;
+  text-align: center;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--mut);
+}
+.ntu-app .wk-hd .d {
+  display: block;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  margin-top: 2px;
+  color: var(--ink);
+}
+.ntu-app .wk-hd.today .d {
+  background: var(--today-bg, var(--lime));
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(22, 22, 22, 0.12);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 6px auto 0;
+}
+.ntu-app .wk-scroll {
+  max-height: 560px;
+  overflow-y: auto;
+}
+.ntu-app .wk-body {
+  display: grid;
+}
+.ntu-app .wk-times .wk-time {
+  height: 48px;
+  font-size: var(--fs-micro);
+  color: var(--faint);
+  text-align: right;
+  padding: 2px 6px;
+  border-top: 1px solid var(--line);
+}
+.ntu-app .wk-col {
+  border-left: 1px solid var(--line);
+}
+.ntu-app .wk-cell {
+  height: 48px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.ntu-app .wk-cell:hover {
+  background: #f6f5ee;
+}
+.ntu-app .ev-chip {
+  margin: 2px 3px;
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  /* The colour is per event type, set inline from TYPE_COLOR. */
+  background: var(--teal);
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* On the month view the arrows and Today sit over Saturday and Sunday, at the
+   grid's right edge, rather than over the day panel: paging months is then a
+   short move from the days themselves. Same columns as .cal-wrap below. */
+.ntu-app .cal-subbar.month {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  column-gap: 18px;
+}
+.ntu-app .cal-subbar.month > .cal-mode,
+.ntu-app .cal-subbar.month > .cal-subright {
+  grid-column: 1;
+  grid-row: 1;
+}
+.ntu-app .cal-subbar.month > .cal-mode {
+  justify-self: start;
+}
+.ntu-app .cal-subbar.month > .cal-subright {
+  justify-self: end;
+}
+
+@media (max-width: 1000px) {
+  .ntu-app .cal-wrap {
+    grid-template-columns: 1fr;
+  }
+  /* One column: the grid is full width again, so the row goes back to normal. */
+  .ntu-app .cal-subbar.month {
+    display: flex;
+  }
+}
+
+/* "Syncing…" in the toolbar, alongside the Google chip, while the window is
+   being fetched. The backend sleeps on Render's free tier, so the first load
+   of a session can take a while and should say so. Sized to sit level with
+   the chip and the pills beside it. */
+.ntu-app .cal-sync {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: #6b5200;
+  background: var(--yellow);
+  border-radius: 999px;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+/* The connected-state chip in the toolbar. It is a button (clicking it arms
+   the disconnect), so it only needs the icon sized to the chip's text. */
+.ntu-app .google-chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* All-day events, in a strip between the day names and the hour grid. They
+   have no hour to sit in, so the cells below skip them entirely. */
+.ntu-app .wk-allday {
+  display: grid;
+  border-bottom: 1px solid var(--line);
+  background: #fbfaf5;
+}
+.ntu-app .wk-allday-h {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--faint);
+  text-align: right;
+  padding: 8px 6px;
+}
+.ntu-app .wk-allday-col {
+  border-left: 1px solid var(--line);
+  padding: 4px 0;
+  min-height: 30px;
+}
+
+/* The grid while a range the student is waiting on is still in the air: the
+   first of the session, any reload they ask for, and a Google disconnect.
+   The backend sleeps on Render's free tier, so any of these waits can run
+   to tens of seconds; blurring says "not ready" and stops anything being
+   clicked in a calendar that is about to be replaced. Paging to another week is not covered -- that is a
+   move, and hiding the grid for it would be worse than the wait. */
+.ntu-app .cal-body {
+  transition: filter 0.25s var(--ease-power3), opacity 0.25s var(--ease-power3);
+}
+.ntu-app .cal-body.waiting {
+  filter: blur(4px);
+  opacity: 0.6;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The reload button sits with the date arrows and inherits their box. */
+.ntu-app .cal-nav button svg {
+  width: 15px;
+  height: 15px;
+}
+.ntu-app .cal-nav button:disabled,
+.ntu-app .cal-mode button:disabled,
+.ntu-app .google-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ntu-app .link-btn {
+  background: none;
+  border: 0;
+  padding: 0 0 0 6px;
+  font: inherit;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: #4a6b00;
+  cursor: pointer;
+}
+
+/* NTU academic weeks (lib/academicCalendar.ts): "Week 8 · AY26/27 S1". */
+.ntu-app .cal-headbar h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ntu-app .ntu-week {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.ntu-app .ntu-week.recess,
+.ntu-app .ntu-week.revision {
+  background: #eef6d6;
+}
+.ntu-app .ntu-week.exam {
+  background: var(--yellow);
+}
+.ntu-app .cal-day .wk-tag {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--mut);
+}
+.ntu-app .cal-day.today .wk-tag {
+  color: var(--ink);
+}
+.ntu-app .cal-day.term-recess,
+.ntu-app .cal-day.term-revision {
+  background: #f4f9e4;
+}
+.ntu-app .cal-day.term-exam {
+  background: #fff6dc;
+}
+.ntu-app .cal-day.holiday {
+  box-shadow: inset 0 -3px 0 var(--red);
+}
+.ntu-app .side-week {
+  margin-left: 8px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--mut);
+}
+.ntu-app .holiday-note {
+  margin: -6px 0 12px;
+  font-size: var(--fs-small);
+  color: var(--red);
+}
+.ntu-app .agenda-week {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  padding: 14px 0 6px;
+  border-bottom: 1px solid var(--line);
+}
+.ntu-app .agenda-week:first-child {
+  padding-top: 0;
+}
+.ntu-app .agenda-week span {
+  font-weight: 500;
+  color: var(--mut);
+  margin-left: 6px;
+}
+.ntu-app .agenda-week + .agenda-day {
+  border-top: 0;
+}
+
+/* Public holidays (data.gov.sg via the backend): named on the month grid,
+   a strip above the week/day hours, an all-day row in the agenda. */
+/* Month cells are a little taller than square, so up to three named bars fit
+   (holidays, quizzes, finals, deadlines), Google Calendar style. */
+.ntu-app .cal-day {
+  aspect-ratio: auto;
+  min-height: 104px;
+}
+.ntu-app .cal-day .cell-words {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+.ntu-app .cal-day .cell-words > span {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  line-height: 15px;
+  padding: 0 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A lone bar may take two lines, so "IE2106 Quiz 1 (CA 1)" reads in full. */
+.ntu-app .cal-day .cell-words.single > span {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+.ntu-app .cal-day .hol-name {
+  background: var(--red-l);
+  color: var(--red);
+}
+.ntu-app .cal-day .more-words {
+  color: var(--mut);
+  padding: 0 2px;
+}
+.ntu-app .cal-day.today .more-words {
+  color: var(--ink);
+}
+.ntu-app .revise-today {
+  margin-bottom: 18px;
+}
+.ntu-app .revise-row + .revise-row {
+  margin-top: 8px;
+}
+.ntu-app .hol-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.ntu-app .hol-chip {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--red-l);
+  color: var(--red);
+}
+.ntu-app .agenda-row.holiday-row {
+  cursor: default;
+}
+.ntu-app .agenda-row.holiday-row .ev-dot {
+  background: var(--red);
+}
+.ntu-app .agenda-row.holiday-row .n {
+  color: var(--red);
+}

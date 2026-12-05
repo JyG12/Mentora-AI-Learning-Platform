@@ -1,0 +1,213 @@
+/* A tile per teaching week. Chosen is the black ring and tick; done is the
+   lime fill; the two are independent, so a finished week can still be picked
+   again. Each tile also carries the week's best quiz grade and status. */
+.ntu-app .week-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 100%;
+}
+
+/* -- filters: toggles that combine, then the two plain actions -------------- */
+.ntu-app .wp-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ntu-app .wp-label {
+  margin-right: 2px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.ntu-app .wp-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ntu-app .wp-filter:hover {
+  border-color: var(--line-d);
+}
+.ntu-app .wp-filter-box {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line-d);
+  border-radius: 5px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+.ntu-app .wp-filter.on {
+  background: var(--black);
+  border-color: var(--black);
+  color: #fff;
+}
+.ntu-app .wp-filter.on .wp-filter-box {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--black);
+}
+.ntu-app .wp-spacer {
+  flex: 1;
+}
+.ntu-app .wp-link {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ntu-app .wp-link:disabled {
+  color: var(--faint);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* -- the week tiles --------------------------------------------------------- */
+.ntu-app .wp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.ntu-app .wp-week {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ntu-app .wp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ntu-app .wp-week .wp-n {
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.ntu-app .wp-now {
+  font-weight: 600;
+  color: var(--ntu-blue);
+}
+.ntu-app .wp-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line-d);
+  border-radius: 6px;
+  background: #fff;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+.ntu-app .wp-week .wp-t {
+  min-height: 2.6em;
+  font-size: var(--fs-caption);
+  line-height: 1.3;
+  color: var(--mut);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ntu-app .wp-week .wp-s {
+  font-size: var(--fs-caption);
+  color: var(--mut);
+}
+.ntu-app .wp-week.done {
+  background: #f3fbd9;
+  border-color: #b5d93f;
+}
+.ntu-app .wp-week.done .week-status {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ntu-app .wp-week.part {
+  background: #fff8e6;
+  border-color: #ecd28a;
+}
+.ntu-app .wp-week.late {
+  border-color: var(--red);
+}
+.ntu-app .wp-week.late .week-status {
+  color: var(--red);
+  font-weight: 600;
+}
+.ntu-app .wp-week.on {
+  box-shadow: 0 0 0 2px var(--ink);
+  border-color: var(--ink);
+}
+.ntu-app .wp-week.on .wp-check {
+  background: var(--black);
+  border-color: var(--black);
+  color: #fff;
+}
+.ntu-app .wp-week:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* The week's best quiz grade: a small ring, lime once it reaches the pass mark. */
+.ntu-app .wp-week .best-grade {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ntu-app .wp-week .best-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  font-size: var(--fs-caption);
+  color: var(--mut);
+}
+.ntu-app .wp-week .best-label strong {
+  font-size: var(--fs-small);
+  color: var(--ink);
+}
+.ntu-app .wp-week .ring-empty {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin: 2px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--line-d);
+  border-radius: 50%;
+  color: var(--faint);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .ntu-app .wp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

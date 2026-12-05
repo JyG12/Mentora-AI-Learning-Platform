@@ -1,0 +1,32 @@
+# Optional extras for in-process extraction of Word, PowerPoint and Excel
+# uploads (docling_extract.py, mfr.py).
+#
+# Deliberately NOT in requirements.txt: docling depends on PyTorch, which is
+# several GB installed and does not fit Render's free plan. Production runs
+# without these, and routes/upload.py serves office uploads a clear error
+# instead of failing to boot -- docling_extract imports cleanly when docling is
+# absent and reports is_available() == False.
+#
+# Install locally on top of the main requirements:
+#
+#     pip install -r requirements.txt -r requirements-docling.txt
+#
+# The formula recogniser's model is not a package: mfr.py downloads
+# breezedeus/pix2text-mfr (~130MB) from the Hugging Face Hub the first time a
+# document contains a formula, and caches it. See mfr.py.
+
+docling>=2.127,<3
+
+# Driving the formula recogniser's ONNX graphs. Imported directly by mfr.py
+# rather than pulled in through pix2text/optimum, which pin transformers<5 and
+# would break docling. See mfr.py.
+onnxruntime>=1.30,<2
+
+# Also docling dependencies, but mfr.py imports them itself, so they are
+# pinned here rather than left to resolve transitively. transformers must be
+# the v5 line: docling requires it and pix2text's <5 pin is why we avoid that
+# package entirely.
+transformers>=5.0,<6
+huggingface-hub>=1.0,<2
+numpy>=2.0
+pillow>=11.0

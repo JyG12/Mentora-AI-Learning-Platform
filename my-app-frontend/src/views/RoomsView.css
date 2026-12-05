@@ -1,0 +1,140 @@
+/* ============ STUDY ROOMS ============ */
+.ntu-app .rooms-page h2 {
+  font-family: var(--font-head);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.ntu-app .rooms-page h4 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.ntu-app .rm-room,
+.ntu-app .rm-open {
+  margin-bottom: 16px;
+}
+.ntu-app .rm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.ntu-app .rm-head-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ntu-app .rm-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 14px;
+}
+.ntu-app .rm-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 22px 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.ntu-app .rm-member.me {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lime) 45%, transparent);
+}
+.ntu-app .rm-member .growing-mascot {
+  margin-bottom: 8px;
+}
+.ntu-app .rm-name {
+  font-weight: 600;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ntu-app .rm-timer {
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+.ntu-app .rm-member.idle .rm-timer {
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  color: var(--faint);
+  padding: 8px 0 6px;
+}
+.ntu-app .rm-member.paused .rm-timer {
+  font-size: 18px;
+  color: var(--mut);
+  padding: 4px 0 2px;
+}
+.ntu-app .rm-member.running .rm-timer {
+  color: #23864f;
+}
+.ntu-app .rm-alone {
+  margin: 16px 0 0;
+}
+.ntu-app .rm-open {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ntu-app .rm-open p {
+  margin: 4px 0 0;
+}
+.ntu-app .rm-open-row {
+  display: flex;
+  gap: 8px;
+  max-width: 560px;
+}
+.ntu-app .rm-open-row .field {
+  flex: 1;
+  min-width: 0;
+}
+.ntu-app .rm-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.ntu-app .rm-row:first-of-type {
+  border-top: 0;
+}
+.ntu-app .rm-faces {
+  display: flex;
+  flex: none;
+}
+.ntu-app .rm-face {
+  display: inline-flex;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  margin-left: -10px;
+}
+.ntu-app .rm-face:first-child {
+  margin-left: 0;
+}
+.ntu-app .rm-face.focusing {
+  border-color: #2fb36b;
+}
+.ntu-app .rm-who {
+  flex: 1;
+  min-width: 0;
+}
+.ntu-app .rm-row-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ntu-app .rm-link {
+  text-decoration: underline;
+  color: var(--ink);
+  font: inherit;
+}

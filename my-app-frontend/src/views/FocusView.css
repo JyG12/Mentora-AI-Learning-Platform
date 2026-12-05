@@ -1,0 +1,165 @@
+/* ============ FOCUS ============ */
+.ntu-app .focus-page.loading {
+  opacity: 0.6;
+}
+.ntu-app .focus-hero {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 34px 32px 30px;
+  margin-bottom: 16px;
+}
+.ntu-app .focus-hero-text {
+  flex: 1;
+  min-width: 0;
+}
+.ntu-app .focus-hero-text h2 {
+  font-family: var(--font-head);
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.ntu-app .focus-hero-text p {
+  margin: 6px 0 0;
+}
+.ntu-app .focus-hero-text .pill {
+  margin-top: 16px;
+}
+.ntu-app .xp-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: #efede3;
+  overflow: hidden;
+  max-width: 420px;
+}
+.ntu-app .xp-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lime);
+  transition: width 0.6s ease;
+}
+.ntu-app .focus-sleepy {
+  color: #5b6a9e;
+  font-size: var(--fs-small);
+}
+
+.ntu-app .focus-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.ntu-app .focus-stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+}
+.ntu-app .focus-stat .n {
+  font-family: var(--font-head);
+  font-size: var(--fs-h1);
+}
+.ntu-app .focus-stat .l {
+  font-size: var(--fs-caption);
+  color: var(--mut);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.ntu-app .focus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.ntu-app .focus-grid h4 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.ntu-app .focus-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 140px;
+}
+.ntu-app .focus-bar {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+.ntu-app .focus-bar .fill {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 6px 6px 2px 2px;
+  background: #aadde6;
+}
+.ntu-app .focus-bar.today .fill {
+  background: var(--lime);
+}
+.ntu-app .focus-bar .day {
+  font-size: var(--fs-micro);
+  color: var(--faint);
+  font-weight: 600;
+}
+.ntu-app .focus-modules {
+  display: grid;
+  gap: 10px;
+}
+.ntu-app .focus-module {
+  display: grid;
+  grid-template-columns: 84px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-small);
+}
+.ntu-app .focus-module .name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ntu-app .focus-module .track {
+  height: 10px;
+  border-radius: 999px;
+  background: #efede3;
+  overflow: hidden;
+}
+.ntu-app .focus-module .track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.ntu-app .focus-module .mins {
+  color: var(--mut);
+}
+.ntu-app .focus-coins {
+  font-size: 22px;
+}
+.ntu-app .focus-coins strong {
+  font-family: var(--font-head);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+}
+.ntu-app .focus-shop p {
+  margin: 6px 0 14px;
+}
+.ntu-app .focus-hero .growing-mascot {
+  margin: 28px 20px 40px 28px;
+}
+
+@media (max-width: 640px) {
+  .ntu-app .focus-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 22px;
+  }
+  .ntu-app .xp-bar {
+    margin: 0 auto;
+  }
+}

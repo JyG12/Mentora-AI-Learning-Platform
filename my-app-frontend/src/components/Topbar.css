@@ -1,0 +1,92 @@
+.ntu-app .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0px 10px;
+  gap: 14px;
+}
+.ntu-app .topbar .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ntu-app .topbar h1 {
+  font-family: var(--font-ui);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.ntu-app .icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.ntu-app .icon-btn:hover {
+  background: #e9e7dd;
+}
+.ntu-app .icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.ntu-app .icon-btn .bdg {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  padding: 0 3px;
+}
+.ntu-app .top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ntu-app .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e6e4d9;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: var(--fs-body);
+  transition: 0.15s;
+}
+.ntu-app .avatar:hover {
+  background: var(--lime);
+}
+.ntu-app .avatar {
+  overflow: hidden;
+}
+.ntu-app .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The small card under a top-bar pill (the timer, the streak). */
+.ntu-app .top-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+@media (max-width: 900px) {
+  .ntu-app .topbar {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

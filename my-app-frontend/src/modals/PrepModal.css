@@ -1,0 +1,74 @@
+.ntu-app .modal p.prep-file {
+  font-weight: 600;
+  color: var(--ink);
+}
+.ntu-app .pstep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--mut);
+  margin-bottom: 10px;
+}
+.ntu-app .pstep .c {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--faint);
+  flex: none;
+  transition: 0.2s;
+}
+.ntu-app .pstep.active {
+  color: var(--ink);
+}
+.ntu-app .pstep.active .c {
+  border-color: var(--black);
+  color: var(--black);
+  background: #fff;
+  animation: pulse 1.4s infinite;
+}
+.ntu-app .pstep.done {
+  color: var(--ink);
+}
+.ntu-app .pstep.done .c {
+  border-color: #16a34a;
+  color: #fff;
+  background: #16a34a;
+}
+.ntu-app .pstep.err {
+  color: var(--red);
+}
+.ntu-app .pstep.err .c {
+  border-color: var(--red);
+  color: #fff;
+  background: var(--red);
+}
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 22, 22, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(22, 22, 22, 0);
+  }
+}
+.ntu-app .prep-log {
+  max-height: 120px;
+  overflow: auto;
+  margin-top: 12px;
+}
+.ntu-app .prep-log div {
+  margin: 2px 0;
+}
+.ntu-app .prep-log .bad {
+  color: var(--red);
+}
+.ntu-app .prep-log .ok {
+  color: #16a34a;
+}

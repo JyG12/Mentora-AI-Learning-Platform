@@ -1,0 +1,112 @@
+/* The colours come from the student's mascot (Mascot.tsx railTone); the
+   fallbacks are the original black. */
+.ntu-app .rail {
+  background: var(--rail-bg, #161616);
+  transition: width 0.25s ease, background 0.3s ease;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0;
+  gap: 6px;
+  width: 76px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.ntu-app .app-grid.expanded .rail {
+  width: 238px;
+  align-items: stretch;
+  padding: 14px 12px;
+}
+.ntu-app .rail .brand {
+  /* Sized for the wide NTU lockup (1028x396) the login page uses. */
+  width: 56px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  flex: none;
+}
+.ntu-app .rail .brand .brand-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ntu-app .app-grid.expanded .rail .brand {
+  width: 100%;
+  height: 56px;
+  gap: 10px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ntu-app .app-grid.expanded .rail .brand .brand-logo {
+  width: 104px;
+  flex: none;
+}
+.ntu-app .brand .btxt {
+  display: none;
+  color: #161616;
+  font-weight: 700;
+  font-size: var(--fs-body);
+  white-space: nowrap;
+}
+.ntu-app .app-grid.expanded .brand .btxt {
+  display: block;
+}
+.ntu-app .rail button.nav {
+  width: 46px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.55);
+  transition: 0.15s;
+  position: relative;
+  flex: none;
+  gap: 12px;
+}
+.ntu-app .rail button.nav:hover {
+  color: #fff;
+}
+.ntu-app .rail button.nav.active {
+  background: var(--rail-active, #2c2c2c);
+  color: var(--rail-active-ink, #fff);
+}
+/* No browser outline box after a click; keyboard focus still gets a ring. */
+.ntu-app .rail button.nav:focus {
+  outline: none;
+}
+.ntu-app .rail button.nav:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+.ntu-app .app-grid.expanded .rail button.nav {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 14px;
+}
+.ntu-app .rail .label {
+  display: none;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ntu-app .app-grid.expanded .rail .label {
+  display: inline;
+}
+.ntu-app .rail svg.icn {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.ntu-app .rail .spacer {
+  flex: 1;
+}

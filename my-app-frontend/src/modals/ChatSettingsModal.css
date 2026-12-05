@@ -1,0 +1,232 @@
+/* Chat settings: the group's three sliders, then a card per classmate. */
+.ntu-app .cs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ntu-app .cs .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ntu-app .cs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ntu-app .cs-head p {
+  margin-bottom: 0;
+}
+.ntu-app .cs-x {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1efe6;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ntu-app .cs-x:hover {
+  background: #e6e3d8;
+}
+
+.ntu-app .modal .cs-note {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--mut);
+}
+.ntu-app .modal .cs-note.warn {
+  padding: 10px 12px;
+  border: 1px solid #ecd28a;
+  border-radius: 10px;
+  background: #fff8e6;
+  font-size: var(--fs-small);
+  color: var(--ink);
+}
+
+/* -- the group --------------------------------------------------------------- */
+.ntu-app .cs-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f6f5ef;
+}
+.ntu-app .cs-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ntu-app .cs-slider-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ntu-app .cs-label,
+.ntu-app .cs-field > span:first-child {
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+.ntu-app .cs-slider-top strong {
+  margin-left: auto;
+  font-size: var(--fs-small);
+}
+.ntu-app .cs-faces {
+  display: inline-flex;
+}
+.ntu-app .cs-faces .mascot-face + .mascot-face {
+  margin-left: -8px;
+}
+.ntu-app .cs-faces .mascot-face {
+  box-shadow: 0 0 0 2px #f6f5ef;
+}
+.ntu-app .cs-slider input[type='range'] {
+  width: 100%;
+  accent-color: var(--black);
+  cursor: pointer;
+}
+.ntu-app .cs-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -4px;
+  font-size: var(--fs-caption);
+  color: var(--faint);
+}
+.ntu-app .cs-hint {
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  color: var(--mut);
+}
+
+/* -- a card per classmate ---------------------------------------------------- */
+.ntu-app .cs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.ntu-app .cs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+.ntu-app .cs-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ntu-app .cs-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ntu-app .cs-name .field {
+  padding: 6px 10px;
+  font-weight: 700;
+}
+.ntu-app .cs-name .field.bad {
+  border-color: var(--red);
+}
+.ntu-app .cs-tag {
+  font-size: var(--fs-caption);
+  color: var(--mut);
+}
+.ntu-app .modal .cs-err,
+.ntu-app .modal .cs-warn {
+  margin: -4px 0 0;
+  font-size: var(--fs-caption);
+}
+.ntu-app .modal .cs-err {
+  color: var(--red);
+}
+.ntu-app .modal .cs-warn {
+  color: #9a6b00;
+}
+.ntu-app .cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ntu-app .cs-field select.field {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: var(--fs-small);
+}
+.ntu-app .cs-persona {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f6f5ef;
+}
+.ntu-app .modal .cs-persona p {
+  margin: 0 0 4px;
+  font-size: var(--fs-caption);
+}
+.ntu-app .cs-persona q {
+  font-size: var(--fs-caption);
+  font-style: italic;
+}
+.ntu-app .cs-choice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #e9e7dd;
+}
+.ntu-app .cs-choice button {
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--mut);
+  font: inherit;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ntu-app .cs-choice button.on {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* -- footer ------------------------------------------------------------------ */
+.ntu-app .cs-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.ntu-app .cs-status {
+  padding-top: 12px;
+  font-size: var(--fs-caption);
+  color: var(--mut);
+}
+.ntu-app .cs-status.error {
+  color: var(--red);
+}
+.ntu-app .cs-status.saved {
+  color: #4f7a0a;
+}
+.ntu-app .cs-foot .btn-row {
+  padding-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .ntu-app .cs-group {
+    grid-template-columns: 1fr;
+  }
+}
