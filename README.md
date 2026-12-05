@@ -136,17 +136,8 @@ API keys, database credentials and other sensitive information are excluded from
 - Promote collaborative and self-directed learning.
 - Integrate essential academic tools into a unified platform.
 
-## 🔮 Future Enhancements
-
-- More advanced adaptive learning algorithms.
-- Improved AI-powered study recommendations.
-- Enhanced learning analytics and visualisation.
-- Personalised learning pathways based on student performance.
-- Expanded collaborative learning functionalities.
-- Improved mobile responsiveness and accessibility.
-
 ## 🎓 Acknowledgements
 
-This project was developed as part of the Design and Innovation Project (DIP) at Nanyang Technological University (NTU), Singapore.
+This project was developed as part of the Design and Innovation Project (DIP) at NTU!
 
 Mentora is a collaborative academic project exploring the integration of artificial intelligence, full-stack software development and educational technology to improve the university learning experience.
